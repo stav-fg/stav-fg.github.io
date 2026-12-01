@@ -1,0 +1,13 @@
+# Not launched for search yet. Search engines and AI training crawlers stay out.
+#
+# Allowed: AI assistants that open a page only because a person asked them to,
+# for example a recruiter asking Claude or ChatGPT to review this portfolio.
+# Their plain-text guide is /llms.txt (full text: /llms-full.txt).
+User-agent: Claude-User
+User-agent: ChatGPT-User
+User-agent: Perplexity-User
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: *
+Disallow: /

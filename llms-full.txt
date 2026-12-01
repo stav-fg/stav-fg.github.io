@@ -1,0 +1,351 @@
+# Stav Fisher Gross: the full text of the portfolio
+
+> Lead product designer with 12 years in complex operational software. At Salesforce, owned design for ten AI product areas across six engineering teams, and built interactive prototypes on the design system. Before that, led a design team at Asperii and founded the UX department in the Israeli Air Force software unit.
+
+The public text of every page on https://stav-fg.github.io/, word for word, in Markdown. Image descriptions are the site's alt text. Last built 1 December 2026. A shorter guide is at https://stav-fg.github.io/llms.txt.
+
+---
+
+Page: Home. https://stav-fg.github.io/
+
+# I’m Stav, a lead product designer with 12 years of experience in complex software.
+
+Over the last four years I owned the design of ten AI product areas in Salesforce Service Cloud, from research to working prototypes built on the real design system. Before that I led a design team at Asperii, designed for Israel Defense Forces technicians at Webiks, and founded the UX department in the Israeli Air Force.
+
+## Case studies
+
+Each case study is password protected. Don’t have the password? Email stav.bsh@gmail.com.
+
+### AI Email Reply
+
+Salesforce · Service Cloud · 2025-2026
+
+Shipped in Service Cloud. One AI draft answers every question in a customer’s email, with the knowledge articles behind it one click away.
+
+Tags: Desktop, UX Design, AI features
+
+Case study (password protected): https://stav-fg.github.io/work/service-reply-email.html
+
+### Real-Time Classification
+
+Salesforce · Service Cloud · 2025-2026
+
+Beat the system it replaced in internal testing. Administrators with no coding background train it, and decide how much of the work it does on its own.
+
+Tags: Desktop, UX Design, AI features
+
+Case study (password protected): https://stav-fg.github.io/work/real-time-classification.html
+
+### Clinic Management
+
+Asperii, for a top US healthcare enterprise (S&P 500) · 2020-2021
+
+Moved thousands of clinics from spreadsheets and paper to one screen for schedules and treatment plans.
+
+Tags: Desktop, UX Research, UX Design
+
+Case study (password protected): https://stav-fg.github.io/work/clinic-management.html
+
+### Aircraft Maintenance
+
+Webiks, for the Israeli Air Force · 2018
+
+Replaced stacks of paper and several systems with one tablet that runs aircraft maintenance from start to sign-off.
+
+Tags: Tablet, UX Research, UX Design
+
+Case study (password protected): https://stav-fg.github.io/work/aircraft-maintenance.html
+
+### Drill Management
+
+Webiks, for the Israel Defense Forces · 2017-2018
+
+A system to manage and simulate large-scale drills across military branches, researched on the bases and signed off for development. Each user sees only what matters to their role.
+
+Tags: Desktop, UX Research, UX Design
+
+Case study (password protected): https://stav-fg.github.io/work/drill-management.html
+
+> “Instead of static mockups, Stav built high-fidelity, coded prototypes that let our team test live end-to-end flows, which drastically sped up alignment and sharpened our decision-making.”
+
+Director of Product Management. My PM on Salesforce Service Cloud AI products for four years.
+
+## How I work with AI
+
+AI is part of my whole design process, from the first research to the retro.
+
+### Research
+
+AI-assisted research into users, the market and the competition.
+
+### Concept
+
+Personas, and many more concepts than I could build by hand.
+
+### Prototype
+
+A working prototype on the real design system, built with AI.
+
+### Handoff
+
+Engineering clicks through something that really works, in place of static Figma files.
+
+### Retro
+
+AI and I look back, and turn what we learn into skills for the next project.
+
+This portfolio is one example: I designed it in Figma and built it with Claude Code.
+
+[See how I work with AI](https://stav-fg.github.io/work/#how-i-work)
+
+---
+
+Page: About me. https://stav-fg.github.io/about.html
+
+# About me
+
+## Who I am
+
+I live in Tel Aviv with my husband Ehud, our daughter Aria, our dog Pongo and our cat Tulita.
+
+I love traveling, a wide range of music (from Jazz to Metal), all kinds of animals and snowboarding (though I’m not really good at it). Also good food, coffee, wine and craft beer.
+
+Image: Stav, Aria and Ehud in a selfie, all three wearing animal-ear headbands, with balloons behind them. (caption: Ehud, Aria and me)
+
+Image: Pongo the dog and Tulita the cat lying on a bed together. (caption: Pongo and Tulita, on our bed)
+
+Image: A world map marked with dots, inside a soft purple shape. (caption: Traveling)
+
+Image: Stav snowboarding down a snowy slope. (caption: Snowboarding)
+
+## How I got here
+
+### 2012 · Israeli Air Force
+
+Served in a software unit with about a thousand developers and no designers.
+
+### 2012 - 2017 · B.Sc. in Technology Management
+
+HIT
+
+### 2015 · Founded the UX department
+
+Key milestone · Israeli Air Force
+
+Taught myself UX and started as a volunteer. My work on the aerial defense software won a unit commendation.
+
+In 2015 the role became official, and I founded the Air Force UX department.
+
+### 2017 - 2018 · Webiks
+
+Designed two Air Force projects, a [maintenance app](https://stav-fg.github.io/work/aircraft-maintenance.html) and a [drill management system](https://stav-fg.github.io/work/drill-management.html), with the research done on the bases.
+
+### 2018 - 2019 · Twenty countries
+
+A year off, traveling through twenty countries.
+
+### 2020 · Asperii
+
+Designed for enterprise clients on the Salesforce platform, including a [clinic management system](https://stav-fg.github.io/work/clinic-management.html) for a top US healthcare enterprise, covering treatment plans, schedules and resource allocation across thousands of US clinics and hundreds more internationally.
+
+### December 2020 · Promoted to team lead
+
+Key milestone · Asperii
+
+Four months after joining. I hired and trained a design team of three.
+
+### 2022 - 2026 · Salesforce
+
+Key milestone
+
+Design owner for ten AI product areas in Service Cloud, working with six engineering teams in India, Israel and San Francisco. I replaced static Figma handoff with interactive prototypes built on the internal design system.
+
+Among them: [real-time case classification](https://stav-fg.github.io/work/real-time-classification.html), [AI email replies](https://stav-fg.github.io/work/service-reply-email.html).
+
+**Personal milestone**
+
+In 2024 I became a mother, welcoming Aria to our family.
+
+### 2026
+
+Next stop
+
+This stop is still open. If it could be your team, write to me at stav.bsh@gmail.com.
+
+---
+
+Page: My work. https://stav-fg.github.io/work/
+
+# My work
+
+## Case studies
+
+The same five case studies as on the Home page, listed above.
+
+## What I’m best at
+
+### Going deep
+
+I invest time to build a profound understanding of the users, the product, domain, and any technology constraints we operate under, before making design decisions that shape the product and future development work. I stay with the details until all the errors and edge cases are covered.
+
+### Designing AI features
+
+I aim to bridge the trust gap between the user and the AI under the hood, by showcasing the rationale behind every decision, and allowing human-in-the-loop decision making first, before asking the user to fully rely on the agent/model.
+
+### Prototyping with AI
+
+I build working prototypes on the design system, with AI-assisted tools and Figma-to-code conversion, and hand them to engineering in place of static Figma files.
+
+### Working with engineering
+
+I design within real constraints and work with engineers to balance what the design needs against what can be built: [the Salesforce component library](https://stav-fg.github.io/work/clinic-management.html) at Asperii, the limits of [a hardened tablet](https://stav-fg.github.io/work/aircraft-maintenance.html) at Webiks, and the capacity of six engineering teams at Salesforce.
+
+## AI assisted design process
+
+- It starts with AI assisted research: users, the market, the competition. AI helps me develop my personas and build the concept.
+- Using the design system, I can ask my agents to develop any number of different concepts that could have otherwise taken weeks to build.
+- When the concept is selected and defined, I use AI to build a prototype using the real design system or better yet, UI component library, to provide my peers with something that really works.
+- When the project is over, AI and I sit down for a retro. We look at how it went and what I can take into the next one. We turn that into shared context and reusable skills that compound over time and drive better outcomes faster.
+
+## How I built this portfolio
+
+This portfolio is my latest prototype. I designed it in Figma and built it with Claude Code, the way I prototype: working pages in place of static frames.
+
+- **Research first.** AI read 15 sources on what hiring teams look for in 2026, and checked my site (last updated in 2021) against them.
+- **Options, then my call.** AI made eight visual directions as mood boards under my guidance. I picked the main one, mixed in parts of others, and rejected what felt messy.
+- **A design system in Figma.** Colors, type and components as variables and styles, with the same names as in the site’s code.
+- **Figma as the source of truth.** Claude Code builds the pages from my frames, and a small tool compares the site’s text with Figma so the two don’t drift apart.
+- **Accessibility, measured.** Every text color is checked against WCAG AA.
+- **The last word is mine.** When the AI gets a fact wrong or says too much, I fix it before it goes live.
+
+---
+
+Page: CV. https://stav-fg.github.io/cv.html
+
+# Stav Fisher Gross
+
+Lead Product Designer
+
+Tel Aviv, Israel · stav.bsh@gmail.com · +972 50-894-9469 · [linkedin.com/in/stav-bsh](https://linkedin.com/in/stav-bsh) · [stav-fg.github.io](https://stav-fg.github.io)
+
+## Summary
+
+Lead product designer with 12 years in complex operational software. At Salesforce, owned design for ten AI product areas across six engineering teams, and built interactive prototypes on the design system. Before that, led a design team at Asperii and founded the UX department in the Israeli Air Force software unit.
+
+## Experience
+
+### Salesforce · Product Design Lead, Embedded AI (Service Cloud)
+
+Apr 2022 - Nov 2026
+
+- Design owner for ten AI product areas in Service Cloud, including real-time case classification, article recommendations, service replies, service reply for email, work summaries, enhanced summaries, case management, an AI adoption dashboard and SMS short-code onboarding.
+- Worked across six engineering teams in India, Israel and San Francisco, with four product managers.
+- Replaced static Figma handoff with interactive prototypes built on the internal design system, using agent tooling and Figma-to-code conversion.
+- Owned accessibility for the product area.
+
+### Asperii (Aman Group) · Senior Product Designer and Team Lead
+
+Sep 2020 - Apr 2022
+
+- Designed for several enterprise clients on the Salesforce platform, including a clinic management and scheduling system for a top US healthcare enterprise (S&P 500), covering treatment plans, schedules and resource allocation across thousands of US clinics and hundreds more internationally.
+- Promoted to Team Lead after four months, then built and trained a design team of three on the Salesforce platform.
+
+### Webiks · Product Designer
+
+Jun 2017 - Sep 2018
+
+- Designed an aircraft maintenance app for hardened tablets, used by the Israeli Air Force. It replaced paper reporting and several separate systems.
+- Designed a management and simulation system for large-scale multi-branch military drills.
+- Research: interviews with experts and field technicians, Air Force base visits, field validation of mockups.
+
+### Israeli Air Force · User Experience Lead
+
+Jul 2010 - Feb 2017
+
+- Started UX in the Israeli Air Force as a volunteer role in 2012. It became official in 2015.
+- Founded the Air Force UX department and secured funding in the millions to staff it.
+- Introduced UX into the unit’s software development methodology, and ran the first UX conference held in the IDF.
+- Usability improvements to aerial defense support software, within legacy technology and with no redesign budget. Operator response times improved, and the work won a unit commendation of excellence, jointly with the development team, in 2014.
+- Before that, project management and training roles, 2010 to 2012.
+
+## Education
+
+B.Sc. Technology Management, Holon Institute of Technology, 2012 to 2017
+
+## Skills and tools
+
+AI-assisted build tools, Claude Code, Figma, FigJam, GitHub, Prototyping, User Research, Market Research, User Testing, UserTesting.com, Accessibility, Interaction design, Graphic design, Information architecture, Design systems, Miro, Jira
+
+## Languages
+
+Hebrew (native), English (fluent)
+
+## Recognition
+
+Award of Excellence, Israeli Air Force, for contribution during the 2014 operation.
+
+---
+
+Page: AI Email Reply case study. https://stav-fg.github.io/work/service-reply-email.html
+
+Salesforce · Service Cloud · 2025-2026
+
+# AI Email Reply
+
+One click drafts a reply to every question in a customer’s email.
+
+This case study is password protected. The text is encrypted and is only decrypted in a browser after the password is entered, so it is not part of this file. To ask for the password, email stav.bsh@gmail.com.
+
+---
+
+Page: Real-Time Classification case study. https://stav-fg.github.io/work/real-time-classification.html
+
+Salesforce · Service Cloud · 2025-2026
+
+# Real-Time Classification
+
+A model that fills in a support case’s fields as soon as the case comes in.
+
+This case study is password protected. The text is encrypted and is only decrypted in a browser after the password is entered, so it is not part of this file. To ask for the password, email stav.bsh@gmail.com.
+
+---
+
+Page: Clinic Management case study. https://stav-fg.github.io/work/clinic-management.html
+
+Asperii, for a top US healthcare enterprise (S&P 500) · 2020-2021
+
+# Clinic Management
+
+The clinic management system is used to plan and follow treatment plans, schedules and resource allocation.
+
+This case study is password protected. The text is encrypted and is only decrypted in a browser after the password is entered, so it is not part of this file. To ask for the password, email stav.bsh@gmail.com.
+
+---
+
+Page: Aircraft Maintenance case study. https://stav-fg.github.io/work/aircraft-maintenance.html
+
+Webiks, for the Israeli Air Force · 2018
+
+# Aircraft Maintenance
+
+A tablet app that replaced paper reporting in Air Force aircraft maintenance.
+
+This case study is password protected. The text is encrypted and is only decrypted in a browser after the password is entered, so it is not part of this file. To ask for the password, email stav.bsh@gmail.com.
+
+---
+
+Page: Drill Management case study. https://stav-fg.github.io/work/drill-management.html
+
+Webiks, for the Israel Defense Forces · 2017-2018
+
+# Drill Management
+
+The system is used for management, simulation and research of large-scale military drills.
+
+This case study is password protected. The text is encrypted and is only decrypted in a browser after the password is entered, so it is not part of this file. To ask for the password, email stav.bsh@gmail.com.
+
+---
+
+## Contact
+
+Email: stav.bsh@gmail.com · LinkedIn: https://linkedin.com/in/stav-bsh · CV (PDF): https://stav-fg.github.io/assets/stav-fisher-gross-cv.pdf · Tel Aviv, Israel

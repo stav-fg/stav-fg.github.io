@@ -1,0 +1,61 @@
+# Stav Fisher Gross
+
+> Lead product designer with 12 years in complex operational software. At Salesforce, owned design for ten AI product areas across six engineering teams, and built interactive prototypes on the design system. Before that, led a design team at Asperii and founded the UX department in the Israeli Air Force software unit.
+
+Lead Product Designer. Email: stav.bsh@gmail.com · LinkedIn: https://linkedin.com/in/stav-bsh · CV (PDF): https://stav-fg.github.io/assets/stav-fisher-gross-cv.pdf · Tel Aviv, Israel
+
+This is the plain-text guide to Stav's portfolio at https://stav-fg.github.io/, for AI tools that read it on someone's behalf. What it says about Stav is taken word for word from the site. The full public text of every page is in https://stav-fg.github.io/llms-full.txt. Last built 1 December 2026.
+
+I’m Stav, a lead product designer with 12 years of experience in complex software. Over the last four years I owned the design of ten AI product areas in Salesforce Service Cloud, from research to working prototypes built on the real design system. Before that I led a design team at Asperii, designed for Israel Defense Forces technicians at Webiks, and founded the UX department in the Israeli Air Force.
+
+Experience, from the CV:
+
+- Apr 2022 - Nov 2026: Salesforce, Product Design Lead, Embedded AI (Service Cloud)
+- Sep 2020 - Apr 2022: Asperii (Aman Group), Senior Product Designer and Team Lead
+- Jun 2017 - Sep 2018: Webiks, Product Designer
+- Jul 2010 - Feb 2017: Israeli Air Force, User Experience Lead
+
+Education: B.Sc. Technology Management, Holon Institute of Technology, 2012 to 2017
+
+Recommendation, from the Home page:
+
+> “Instead of static mockups, Stav built high-fidelity, coded prototypes that let our team test live end-to-end flows, which drastically sped up alignment and sharpened our decision-making.”
+>
+> Director of Product Management. My PM on Salesforce Service Cloud AI products for four years.
+
+What I’m best at, from the My work page:
+
+- **Going deep.** I invest time to build a profound understanding of the users, the product, domain, and any technology constraints we operate under, before making design decisions that shape the product and future development work. I stay with the details until all the errors and edge cases are covered.
+- **Designing AI features.** I aim to bridge the trust gap between the user and the AI under the hood, by showcasing the rationale behind every decision, and allowing human-in-the-loop decision making first, before asking the user to fully rely on the agent/model.
+- **Prototyping with AI.** I build working prototypes on the design system, with AI-assisted tools and Figma-to-code conversion, and hand them to engineering in place of static Figma files.
+- **Working with engineering.** I design within real constraints and work with engineers to balance what the design needs against what can be built: [the Salesforce component library](https://stav-fg.github.io/work/clinic-management.html) at Asperii, the limits of [a hardened tablet](https://stav-fg.github.io/work/aircraft-maintenance.html) at Webiks, and the capacity of six engineering teams at Salesforce.
+
+How I work with AI, from the Home page:
+
+1. **Research.** AI-assisted research into users, the market and the competition.
+2. **Concept.** Personas, and many more concepts than I could build by hand.
+3. **Prototype.** A working prototype on the real design system, built with AI.
+4. **Handoff.** Engineering clicks through something that really works, in place of static Figma files.
+5. **Retro.** AI and I look back, and turn what we learn into skills for the next project.
+
+About the case studies: each one is password protected. The case study text is encrypted and is only decrypted in a browser after the password is entered, so a tool that only fetches the HTML sees the title and one-line summary, not the case study. To ask for the password, email stav.bsh@gmail.com.
+
+## Case studies
+
+- [AI Email Reply](https://stav-fg.github.io/work/service-reply-email.html): Salesforce · Service Cloud · 2025-2026. Shipped in Service Cloud. One AI draft answers every question in a customer’s email, with the knowledge articles behind it one click away. Tags: Desktop, UX Design, AI features. Password protected.
+- [Real-Time Classification](https://stav-fg.github.io/work/real-time-classification.html): Salesforce · Service Cloud · 2025-2026. Beat the system it replaced in internal testing. Administrators with no coding background train it, and decide how much of the work it does on its own. Tags: Desktop, UX Design, AI features. Password protected.
+- [Clinic Management](https://stav-fg.github.io/work/clinic-management.html): Asperii, for a top US healthcare enterprise (S&P 500) · 2020-2021. Moved thousands of clinics from spreadsheets and paper to one screen for schedules and treatment plans. Tags: Desktop, UX Research, UX Design. Password protected.
+- [Aircraft Maintenance](https://stav-fg.github.io/work/aircraft-maintenance.html): Webiks, for the Israeli Air Force · 2018. Replaced stacks of paper and several systems with one tablet that runs aircraft maintenance from start to sign-off. Tags: Tablet, UX Research, UX Design. Password protected.
+- [Drill Management](https://stav-fg.github.io/work/drill-management.html): Webiks, for the Israel Defense Forces · 2017-2018. A system to manage and simulate large-scale drills across military branches, researched on the bases and signed off for development. Each user sees only what matters to their role. Tags: Desktop, UX Research, UX Design. Password protected.
+
+## Pages
+
+- [Home](https://stav-fg.github.io/): Lead product designer for complex software, with 12 years of experience. Most recently, four years designing AI features for Salesforce Service Cloud.
+- [About me](https://stav-fg.github.io/about.html): Who I am, and how I got here: from the Israeli Air Force to AI features at Salesforce.
+- [My work](https://stav-fg.github.io/work/): How I work, how I design AI features, and five case studies.
+- [CV](https://stav-fg.github.io/cv.html): Lead product designer. Twelve years on complex operational software, the last four designing production AI at Salesforce.
+- [CV as PDF](https://stav-fg.github.io/assets/stav-fisher-gross-cv.pdf): The same CV as a PDF to download.
+
+## Optional
+
+- [Full text of every page](https://stav-fg.github.io/llms-full.txt): The public text of the Home, About me, My work and CV pages, and the open part of each case study page, in Markdown.
