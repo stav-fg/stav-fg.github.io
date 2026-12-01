@@ -92,7 +92,7 @@ PAGE = """<!DOCTYPE html>
 <meta content="{title} · Stav Fisher Gross" property="og:title"/>
 <meta content="{lead}" property="og:description"/>
 <meta content="https://stav-fg.github.io/work/{slug}.html" property="og:url"/>
-<meta content="https://stav-fg.github.io/assets/og-card.png" property="og:image"/>
+<meta content="https://stav-fg.github.io/assets/og-card.png?v=2" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="Stav Fisher Gross, Lead Product Designer" property="og:image:alt"/>
