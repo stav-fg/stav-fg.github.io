@@ -214,3 +214,11 @@
      size as the family photo: the full column width, up to 630px (Stav, 17 Dec 2026). */
   @media(max-width: 56rem) { .who .family, .photos figure { width: 100%; max-width: 630px; } }
 }
+
+/* CV header (Stav, 17 Dec 2026). When the contact details don't fit on one line, they sit in
+   two even rows with aligned columns instead of leaving one item alone on the second line. */
+@media screen and (min-width: 40.0625rem) and (max-width: 63rem) {
+  .cv-head .cv-contact { display: grid; grid-template-columns: repeat(3, max-content); column-gap: clamp(16px, 3vw, 32px); }
+}
+/* CV: the Download PDF button is small and outlined, so it doesn't compete with the title (Stav, 17 Dec 2026). */
+@media screen { .cv-head .btn { padding: 9px 16px; border-width: 1px; border-radius: 8px; font-size: .9375rem; gap: .375rem; } }
