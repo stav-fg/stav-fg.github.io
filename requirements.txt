@@ -1,0 +1,15 @@
+# Everything the tools in tools/ need. Cross-platform, no system packages.
+#   tools/setup.py builds env/ from this file. See HANDOFF.md section 3 for the
+#   exact interpreter to call; a bare `python` does not work on Windows.
+
+zstandard==0.25.0        # reads the compressed document chunk inside .fig and .jam
+pymupdf==1.26.5          # PDF text and page rendering, replaces macOS PDFKit
+pillow==11.3.0           # image resizing, replaces macOS sips
+beautifulsoup4==4.15.0   # tools/lock_cases.py reads the private case study fragments
+cryptography==51.0.1     # tools/lock_cases.py encrypts the case studies (AES-GCM)
+
+# Runtime dependencies of Beautiful Soup and cryptography on CPython.
+soupsieve==2.8.4
+typing-extensions==4.16.0
+cffi==2.0.0
+pycparser==2.23
