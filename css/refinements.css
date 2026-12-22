@@ -142,7 +142,7 @@
   .decision-demo {
     margin-top: 10px; padding: clamp(20px,2.3vw,32px); display: grid;
     grid-template-columns: 1.1fr 1fr; gap: 18px clamp(26px,4vw,70px);
-    background: #f5f2fb; border-radius: 18px; max-width: 940px;
+    background: #f5f2fb; border-radius: 18px;
   }
   .decision-input { min-width: 0; align-self: center; }
   .decision-labels, .rail-labels { display: flex; align-items: center; justify-content: space-between; }

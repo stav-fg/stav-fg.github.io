@@ -490,6 +490,8 @@ figure { margin: 0; }
 body:has(.case-gate) .site-head--case { background: var(--white); border-bottom: 1px solid #e4e2ea; }
 .case-hero:has(.case-gate) { background: var(--white); overflow: visible; }
 .case-hero:has(.case-gate) .case-intro { width: min(100% - 2 * var(--gutter), var(--column)); padding-block: 72px; }
+/* The description runs the full width of the column, like the title (Stav, 22 Dec 2026). */
+.case-hero:has(.case-gate) .case-intro .lead { max-width: none; }
 .case-stage:has(.case-gate) { width: auto; padding-bottom: 0; }
 .case-gate { display: grid; grid-template-columns: minmax(0, 520fr) minmax(0, 632fr); gap: 48px; align-items: center;
   padding: 72px max(var(--gutter), (100% - var(--column)) / 2); background: var(--grey); border-block: 1px solid #e4e2ea; }

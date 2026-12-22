@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PRIVATE = ROOT / "private"
 LOCKED = ROOT / "assets" / "locked"
 ROUNDS = 600_000
-CSS_VERSION = "64"
+CSS_VERSION = "66"
 JS_VERSION = "27"
 
 # Public parts of each page, in My work order. "next" goes round the listed pages in this order.
@@ -115,7 +115,7 @@ PAGE = """<!DOCTYPE html>
 <script defer src="/js/zoom.js?v={js}"></script>
 <script defer src="/js/on-page.js?v={js}"></script>
 <script defer src="/js/motion.js?v={js}"></script>
-<link href="/css/refinements.css?v=1" rel="stylesheet"/>
+<link href="/css/refinements.css?v=3" rel="stylesheet"/>
 <script defer src="/js/refinements.js?v=1"></script>
 </head>
 <body style="--tint: var({tint})">
