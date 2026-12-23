@@ -11,7 +11,7 @@
   .site-nav a:is([aria-current],:focus-visible,:hover)::after { transform: scaleX(1); }
   .site-nav a[aria-current] { color: var(--accent-hover); font-weight: 600; }
   .landing h1, .project h3, .journey h2, .projects h2, .page-title h1, .case-intro h1 {
-    letter-spacing: -.032em; word-spacing: normal; text-wrap: balance;
+    letter-spacing: 0; text-wrap: balance;
   }
   .landing h1 { font-size: clamp(2.25rem,3.45vw + .25rem,3.5rem); line-height: 1.115; }
   .landing h1 em { white-space: nowrap; }
@@ -34,7 +34,6 @@
   .project .meta { font-size: .9375rem; color: #625973; text-wrap: pretty; }
   .project h3 { transition: color .25s ease; }
   .project:is(:hover,:focus-within) h3 { color: var(--accent-hover); }
-  .project .tags li { border-color: #d7d3e1; padding: 5px 10px; background: transparent; color: #494454; }
   .project-link { margin-top: 4px; text-underline-offset: 4px; }
   .project-link span:last-child { display: inline-block; transition: transform .24s var(--quiet-ease); }
   .project:is(:hover,:focus-within) .project-link span:last-child { transform: translateX(4px); }
@@ -57,13 +56,13 @@
   .stop { grid-template-columns: 122px minmax(0,1fr); }
   .stop-date { padding-top: 1px; font-variant-numeric: tabular-nums; transition: color .22s ease; }
   .stop-body { padding-left: 30px; border-color: #cec8db; }
-  .stop h3 { letter-spacing: -.021em; }
+  .stop h3 { letter-spacing: 0; }
   .stop-body::before,.stop-date::before { transition: box-shadow .24s ease; }
   .stop.in-view .stop-date { color: var(--accent-hover); }
   .stop.in-view :is(.stop-date,.stop-body)::before { box-shadow: 0 0 0 5px #e5def2; }
   .site-foot { padding-block: 32px; }
   .site-foot .wrap { display: flex; align-items: center; gap: 28px; }
-  .site-foot h2 { font-size: 1.375rem; letter-spacing: -.025em; word-spacing: 0; }
+  .site-foot h2 { font-size: 1.375rem; letter-spacing: 0; }
   .site-foot .contact { margin-top: 0; font-size: .9375rem; }
   .site-foot .contact a { text-decoration-color: #9087af; text-underline-offset: 4px; }
   .site-foot .contact a:hover { text-decoration-color: currentColor; }
@@ -191,7 +190,7 @@
   .rail-labels { margin-top: -6px; color: var(--ink-soft); font-size: .8125rem; line-height: 1.3; }
   .decision-case { font-size: .9375rem; font-weight: 500; color: var(--accent-hover); margin-bottom: 8px; }
   .decision-result { min-height: 6.875rem; }
-  .decision-result strong { font: 600 clamp(1.15rem, 2vw, 1.35rem)/1.35 var(--face-head); letter-spacing: -.02em; }
+  .decision-result strong { font: 600 clamp(1.15rem, 2vw, 1.35rem)/1.35 var(--face-head); letter-spacing: 0; word-spacing: .175em; }
   .decision-result p { margin-top: 6px; color: var(--ink-soft); font-size: 1rem; line-height: 1.5; max-width: 36ch; }
   #example-note { grid-column: 1 / -1; border-top: 1px solid #ded8eb; padding-top: 15px; font-size: .875rem; line-height: 1.45; color: var(--ink-soft); }
   @media(max-width: 46rem) {

@@ -93,7 +93,8 @@
         el.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"/>');
       }
     }
-    function loadMedia(el) {
+    function loadMedia(el, tries) {
+      tries = tries || 0;
       var poster = el.tagName === 'VIDEO';
       var image = poster ? new Image() : el;
       var zoom = el.closest('.zoom-open');
@@ -101,7 +102,12 @@
                      poster ? el.dataset.posterType : el.dataset.type)
         .then(function (url) {
           image.src = url;
-          return image.decode();
+          return image.decode().catch(function () {
+            // decode() can refuse a good picture when memory is short. Keep it if it loaded.
+            if (image.complete && image.naturalWidth) return;
+            if (image.complete) throw new Error('Unreadable media');
+            return new Promise(function (resolve, reject) { image.onload = resolve; image.onerror = reject; });
+          });
         }).then(function () {
           if (poster && el.hasAttribute('src')) return;
           if (poster) el.poster = image.src;
@@ -112,8 +118,15 @@
           if (zoom) zoom.disabled = false;
           el.classList.add('media-ready');
         }).catch(function () {
+          // One lost download used to leave a broken picture for good. Try again three times, then
+          // once more whenever the connection comes back.
+          if (tries < 3) {
+            return new Promise(function (resolve) { setTimeout(resolve, 600 * Math.pow(4, tries)); })
+              .then(function () { return loadMedia(el, tries + 1); });
+          }
           if (zoom) zoom.disabled = true;
           if (!poster) el.removeAttribute('src');
+          window.addEventListener('online', function () { loadMedia(el, 3); }, { once: true });
         }).finally(function () { el.classList.remove('media-pending'); });
     }
     // Reserve every slot now. Fetch the hero first and decrypt later sections as they approach.
