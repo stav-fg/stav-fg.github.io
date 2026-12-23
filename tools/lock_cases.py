@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PRIVATE = ROOT / "private"
 LOCKED = ROOT / "assets" / "locked"
 ROUNDS = 600_000
-CSS_VERSION = "67"
+CSS_VERSION = "68"
 JS_VERSION = "28"
 
 # Public parts of each page, in My work order. "next" goes round the listed pages in this order.
