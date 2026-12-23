@@ -1,6 +1,9 @@
 // Decrypt one case in this document. After one correct password the browser keeps it for this
 // tab's session (sessionStorage, gone when the tab or browser closes), so the other cases open
 // without asking again (Stav, 17 Dec 2026). A kept password that no longer works is dropped.
+// Each person can have their own password (Stav, 23 Dec 2026). The page's key is sealed once per
+// password, in a slot that also holds a number. Opening a case with a personal password reports that
+// number and the case to Stav's visitor counter. It sends no name and no password.
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -33,6 +36,11 @@
   function open(key, blob) {
     return crypto.subtle.decrypt({ name: 'AES-GCM', iv: blob.slice(0, 12) }, key, blob.slice(12));
   }
+  // Personal passwords look like abcd-efgh-jkmn-pqrs. Forgive spaces and capitals from a pasted message.
+  function tidy(password) {
+    var code = password.trim().toLowerCase();
+    return /^[a-z2-9]{4}(-[a-z2-9]{4}){3}$/.test(code) ? code : password;
+  }
   function derive(password) {
     return crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey'])
       .then(function (base) {
@@ -40,6 +48,33 @@
           { name: 'PBKDF2', salt: bytes(payload.salt), iterations: payload.rounds, hash: 'SHA-256' },
           base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
       });
+  }
+
+  // Which slot does this password open? Resolves to the page's key and the viewer number.
+  async function unseal(wrap) {
+    if (!payload.slots) return { key: wrap, viewer: 0 }; // a page built before personal passwords
+    for (var i = 0; i < payload.slots.length; i++) {
+      var plain;
+      try {
+        plain = await open(wrap, bytes(payload.slots[i]));
+      } catch (error) {
+        if (error.name === 'OperationError') continue;
+        throw error;
+      }
+      var slot = JSON.parse(new TextDecoder().decode(plain));
+      return {
+        key: await crypto.subtle.importKey('raw', bytes(slot.k), 'AES-GCM', false, ['decrypt']),
+        viewer: slot.n
+      };
+    }
+    throw new DOMException('No slot opens with this password', 'OperationError');
+  }
+  // Number 0 is the main password, which is not reported. Only the live site reports.
+  function report(viewer) {
+    if (!viewer || location.hostname !== 'stav-fg.github.io') return;
+    var path = 'viewer-' + String(viewer).padStart(2, '0') + '-' + form.dataset.slug;
+    fetch('https://stavfg.goatcounter.com/count?e=true&p=' + path + '&t=' + path + '&rnd=' + Math.random().toString(36).slice(2),
+      { mode: 'no-cors', credentials: 'omit', keepalive: true }).catch(function () { /* blocked: the case still opens */ });
   }
 
   async function reveal(key, page, how) {
@@ -179,7 +214,7 @@
     button.disabled = field.disabled = true;
     form.setAttribute('aria-busy', 'true');
     msg.textContent = 'Checking…';
-    var typed = field.value;
+    var typed = tidy(field.value);
     field.value = '';
     attempt(typed, 'password').then(function () { keep(typed); }).catch(function (error) {
       if (error.name === 'OperationError') {
@@ -195,9 +230,10 @@
   });
 
   function attempt(pw, how) {
-    return derive(pw).then(function (key) {
-      return open(key, bytes(payload.data)).then(function (plain) {
-        return reveal(key, JSON.parse(new TextDecoder().decode(plain)), how);
+    return derive(pw).then(unseal).then(function (slot) {
+      return open(slot.key, bytes(payload.data)).then(function (plain) {
+        report(slot.viewer);
+        return reveal(slot.key, JSON.parse(new TextDecoder().decode(plain)), how);
       });
     });
   }

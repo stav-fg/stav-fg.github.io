@@ -38,11 +38,29 @@ Keep a separate backup of that folder. The public repository alone cannot rebuil
    and videos. Publish the updated `work/` pages and all `assets/locked/` changes together,
    including removals. The launcher only updates your local files.
 
-The same password opens each study. Visitors enter it once: the browser keeps it for that
+The main password opens each study, and so does every personal password (next section).
+Visitors enter a password once: the browser keeps it for that
 tab's session (sessionStorage, cleared when the tab or browser closes) and opens the other
 cases with it. It stays out of URLs and project files. A browser password manager
 may offer to remember it. Older copies still accept the password they were built with.
 Retire any legacy password file after verifying your backup and the new build.
+
+## One password per person
+
+`Change-password.cmd` also locks the cases for every password in `private/viewers.csv`, a list
+that stays on this computer. It keeps 30 spare passwords ready, so after one publish you can
+give them out without publishing again.
+
+Double-click **Viewers.cmd** to give someone a password, see who opened which case study, show
+the list, or stop a password. Stopping one takes effect after you run `Change-password.cmd` and
+publish. Older copies of the pages still accept it.
+
+When a personal password opens a case, the page sends its number and the case name (for example
+`viewer-07-clinic-management`) to GoatCounter. It never sends a name or a password, and the main
+password is not reported. Names are matched to numbers only in Viewers.cmd. A forwarded password
+still shows as the person who first got it. Back up `private/viewers.csv` with the rest of `private/`.
+
+## Python environment
 
 The launcher needs the project's Python environment. To check installed packages offline, run
 
@@ -71,7 +89,8 @@ env/bin/python -IB tools/lock_cases.py
 
 The builder encrypts each case and its media with a separate salt and verifies the files
 before replacing the public copies. Keep the browser scripts, page template and generated
-files together. Visit analytics and phone alerts are disabled.
+files together. There is no general visit counting and there are no phone alerts. Only the
+personal passwords above are reported.
 
 ## Text for AI tools
 

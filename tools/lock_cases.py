@@ -1,9 +1,10 @@
-"""Rotate one password for all five case studies with Change-password.cmd.
+"""Lock all five case studies with Change-password.cmd: for one main password, and for the personal
+passwords in private/viewers.csv (tools/viewers.py), so Stav can see who opened what.
 
 Keep the original fragments in private/cases and their media in private/assets.
 Only encrypted payloads and media leave private/. The public work index is independent.
-Each page uses its own random salt and PBKDF2-SHA256 key for AES-256-GCM, as in
-js/unlock.js. Changing local files cannot revoke copies of previous publications.
+Each page is encrypted once with its own random key (AES-256-GCM). That key is then wrapped once per
+password, with a PBKDF2-SHA256 key from the password and the page's random salt, as in js/unlock.js. Changing local files cannot revoke copies of previous publications.
 """
 
 import base64
@@ -13,22 +14,29 @@ import html
 import json
 import os
 import re
+import secrets
 import shutil
 import sys
 import tempfile
 import warnings
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from bs4 import BeautifulSoup, Comment, Tag
+from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))  # python -I leaves it out
+
+import viewers  # noqa: E402
+
 PRIVATE = ROOT / "private"
 LOCKED = ROOT / "assets" / "locked"
 ROUNDS = 600_000
-CSS_VERSION = "68"
-JS_VERSION = "28"
+CSS_VERSION = "69"
+JS_VERSION = "29"
 
 # Public parts of each page, in My work order. "next" goes round the listed pages in this order.
 # A page with listed=False is still built, but nothing links to it and its "next" is the first
@@ -56,40 +64,11 @@ CASES = [
          lead="The system is used for management, simulation and research of large-scale military drills."),
 ]
 
-CLASSIFICATION_EXAMPLE = """<details class="sample-decision" id="example" hidden>
-  <summary>When should AI fill in a field? <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-  <div class="decision-demo">
-    <div class="decision-input" role="group" aria-label="Confidence thresholds">
-      <div class="decision-labels">
-        <label for="suggest">Suggest at <output for="suggest" aria-hidden="true">65%</output></label>
-        <label for="autofill">Auto-fill at <output for="autofill" aria-hidden="true">90%</output></label>
-      </div>
-      <div class="decision-track">
-        <div class="decision-rail">
-          <span class="score-tick" aria-hidden="true">78%</span>
-          <input type="range" id="suggest" min="0" max="89" step="1" value="65" aria-label="Suggest at or above" aria-describedby="example-note">
-          <input type="range" id="autofill" min="66" max="100" step="1" value="90" aria-label="Auto-fill at or above" aria-describedby="example-note">
-        </div>
-      </div>
-      <div class="rail-labels" aria-hidden="true"><span>0%</span><span>100%</span></div>
-    </div>
-    <div class="prediction">
-      <p class="decision-case">Example · 78% confidence in “Billing”</p>
-      <div class="decision-result" role="status" aria-live="polite" aria-atomic="true">
-        <strong></strong>
-        <p></p>
-      </div>
-    </div>
-    <p id="example-note">Drag the left handle to set when AI suggests a category. Drag the right one to set when AI fills it in automatically.</p>
-  </div>
-</details>
-"""
-
 PAGE = """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://stavfg.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'"/>
 <meta name="referrer" content="no-referrer"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="noindex, nofollow" name="robots"/>
@@ -115,8 +94,8 @@ PAGE = """<!DOCTYPE html>
 <script defer src="/js/zoom.js?v={js}"></script>
 <script defer src="/js/on-page.js?v={js}"></script>
 <script defer src="/js/motion.js?v={js}"></script>
-<link href="/css/refinements.css?v=4" rel="stylesheet"/>
-<script defer src="/js/refinements.js?v=1"></script>
+<link href="/css/refinements.css?v=6" rel="stylesheet"/>
+<script defer src="/js/refinements.js?v=2"></script>
 </head>
 <body style="--tint: var({tint})">
 <a class="skip" href="#main">Skip to content</a>
@@ -137,7 +116,7 @@ PAGE = """<!DOCTYPE html>
 <p class="meta">{meta}</p>
 <h1 id="case-title">{title}</h1>
 <p class="lead">{lead}</p>
-{example}</div>
+</div>
 <div class="case-stage">
 <div class="case-gate">
 <div class="lock"><img alt="" height="401" src="/assets/site/lock.svg" width="520"/></div>
@@ -202,11 +181,6 @@ def derive(password, salt):
     return hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, ROUNDS, dklen=32)
 
 
-def new_key(password):
-    salt = os.urandom(16)
-    return salt, derive(password, salt)
-
-
 def seal(key, data):
     """iv (12 bytes) followed by AES-GCM ciphertext and tag."""
     iv = os.urandom(12)
@@ -256,10 +230,32 @@ def lock_images(soup, key, stage):
                 del video["poster"]
 
 
-def payload(salt, key, hero, body):
-    """What js/unlock.js reads: `hero` takes the form's place, `body` goes after the hero."""
+def payload(salt, key, wraps, hero, body):
+    """What js/unlock.js reads: `hero` takes the form's place, `body` goes after the hero. Each slot
+    holds the page's key and a viewer number, sealed with one password. Slots are shuffled, so their
+    order says nothing."""
+    slots = [b64(seal(wrap, json.dumps({"k": b64(key), "n": n}).encode("ascii"))) for n, wrap in wraps]
+    secrets.SystemRandom().shuffle(slots)
     blob = seal(key, json.dumps({"hero": hero, "body": body}).encode("utf-8"))
-    return json.dumps({"salt": b64(salt), "rounds": ROUNDS, "data": b64(blob)})
+    return json.dumps({"salt": b64(salt), "rounds": ROUNDS, "slots": slots, "data": b64(blob)})
+
+
+def unwrap(packet, password):
+    """What the browser does with a typed password: (page key, viewer number), or None."""
+    wrap = derive(password, base64.b64decode(packet["salt"]))
+    if "slots" not in packet:  # pages built before 23 December 2026: one password, no numbers
+        try:
+            decrypt(wrap, base64.b64decode(packet["data"]))
+            return wrap, 0
+        except InvalidTag:
+            return None
+    for slot in packet["slots"]:
+        try:
+            opened = json.loads(decrypt(wrap, base64.b64decode(slot, validate=True)))
+        except InvalidTag:
+            continue
+        return base64.b64decode(opened["k"]), opened["n"]
+    return None
 
 
 def include(m):
@@ -361,7 +357,7 @@ def split_fragment(text):
     return soup, hero, rest
 
 
-def build(case, nxt, password, stage):
+def build(case, nxt, passwords, stage):
     slug = case["slug"]
     text = original("cases", f"{slug}.html").read_text(encoding="utf-8")
     text = INCLUDE.sub(include, text)
@@ -369,14 +365,15 @@ def build(case, nxt, password, stage):
     zoomable(soup)
     rest = facts_beside(soup, rest, case.get("facts"))
     rest = on_this_page(soup, rest)
-    salt, key = new_key(password)
+    salt, key = os.urandom(16), os.urandom(32)
+    with ThreadPoolExecutor() as pool:
+        wraps = list(pool.map(lambda p: (p[0], derive(p[1], salt)), passwords))
     lock_images(soup, key, stage)
 
     content = {"hero": str(hero), "body": "\n".join(str(t) for t in rest)}
     out = PAGE.format(slug=slug, tint=case["tint"], meta=html.escape(case["meta"], quote=False),
                       title=case["title"], lead=html.escape(case["lead"]),
-                      example=CLASSIFICATION_EXAMPLE if slug == "real-time-classification" else "",
-                      payload=payload(salt, key, **content),
+                      payload=payload(salt, key, wraps, **content),
                       css=CSS_VERSION, js=JS_VERSION,
                       next_slug=nxt["slug"], next_title=nxt["title"], next_lead=html.escape(nxt["lead"]))
     page = stage / "work" / f"{slug}.html"
@@ -385,7 +382,17 @@ def build(case, nxt, password, stage):
     if not script or not script.string:
         raise BuildError("Missing encrypted case payload.")
     packet = json.loads(script.string)
-    if (packet["salt"] != b64(salt) or packet["rounds"] != ROUNDS or
+    # Every password must open the page through its own slot, and report its own number.
+    blobs = [base64.b64decode(slot, validate=True) for slot in packet["slots"]]
+    found = {}
+    for number, wrap in wraps:
+        for blob in blobs:
+            try:
+                found[number] = json.loads(decrypt(wrap, blob))
+            except InvalidTag:
+                continue
+    if (packet["salt"] != b64(salt) or packet["rounds"] != ROUNDS or len(blobs) != len(passwords) or
+            found != {number: {"k": b64(key), "n": number} for number, _ in passwords} or
             json.loads(decrypt(key, base64.b64decode(packet["data"], validate=True))) != content):
         raise BuildError("Encrypted case verification failed.")
 
@@ -441,8 +448,23 @@ def validate(password):
         raise BuildError("Use at least 16 characters, excluding surrounding spaces.")
 
 
+def is_current(password):
+    """Does this password open the pages as they are now?"""
+    try:
+        page = (ROOT / "work" / f"{CASES[0]['slug']}.html").read_bytes()
+        packet = json.loads(BeautifulSoup(page, "html.parser", from_encoding="utf-8").find(id="locked").string)
+        return unwrap(packet, password) is not None
+    except (OSError, AttributeError, ValueError, KeyError, TypeError):
+        return False
+
+
 def rebuild(password):
+    """The main password is viewer number 0. The others come from private/viewers.csv."""
     validate(password)
+    people = viewers.topped_up(viewers.load())
+    passwords = [(0, password), *viewers.active(people)]
+    if len({p for _, p in passwords}) != len(passwords):
+        raise BuildError("The main password is also on the viewer list. Choose another.")
     for folder in (PRIVATE, PRIVATE / "cases", PRIVATE / "assets"):
         if not folder.is_dir() or folder.resolve() != folder:
             raise BuildError("Restore the original private/cases and private/assets folders first.")
@@ -456,7 +478,8 @@ def rebuild(password):
         listed = [c for c in CASES if c.get("listed", True)]
         for case in CASES:
             nxt = listed[(listed.index(case) + 1) % len(listed)] if case in listed else listed[0]
-            build(case, nxt, password, stage)
+            build(case, nxt, passwords, stage)
+        viewers.save(people)  # before the pages, so no page ever has a password the list lost
         publish(stage)
     except RecoveryRequired:
         raise
@@ -484,16 +507,21 @@ def prompt_password():
         raise BuildError("Open a terminal to enter the password privately.")
     with warnings.catch_warnings():
         warnings.simplefilter("error", getpass.GetPassWarning)
-        password = read_hidden("New password for all five cases (16+ characters): ")
+        password = read_hidden("Main password for all five cases (16+ characters; type the current one to keep it): ")
         validate(password)
-        if password != read_hidden("Repeat the new password: "):
+        if password != read_hidden("Repeat it: "):
             raise BuildError("Passwords did not match.")
     return password
 
 
 def main():
     try:
-        rebuild(prompt_password())
+        password = prompt_password()
+        same = is_current(password)
+        print("This is your current password. It stays." if same else
+              "This is a new main password. The previous one will stop working once you publish.")
+        print("Locking the cases. This takes up to a minute.", flush=True)
+        rebuild(password)
     except (KeyboardInterrupt, EOFError):
         sys.exit("Password change cancelled.")
     except getpass.GetPassWarning:
@@ -502,7 +530,7 @@ def main():
         sys.exit("Rollback failed. Keep private/rotation-* intact for recovery. Do not publish.")
     except FileNotFoundError:
         sys.exit("Missing file. Check the original private cases and all referenced assets.")
-    except BuildError as error:
+    except (BuildError, viewers.ListError) as error:
         sys.exit(str(error))
     except Exception:
         sys.exit("Password change failed. Check the original files, disk space and write access.")
