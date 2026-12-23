@@ -94,7 +94,7 @@ PAGE = """<!DOCTYPE html>
 <script defer src="/js/zoom.js?v={js}"></script>
 <script defer src="/js/on-page.js?v={js}"></script>
 <script defer src="/js/motion.js?v={js}"></script>
-<link href="/css/refinements.css?v=7" rel="stylesheet"/>
+<link href="/css/refinements.css?v=8" rel="stylesheet"/>
 <script defer src="/js/refinements.js?v=2"></script>
 </head>
 <body style="--tint: var({tint})">
@@ -112,7 +112,7 @@ PAGE = """<!DOCTYPE html>
 <main id="main">
 <section aria-labelledby="case-title" class="case-hero">
 <div class="case-intro">
-<a class="back-link" href="/work/#projects"><span aria-hidden="true">←</span>&nbsp; All work</a>
+<a class="back-link" href="/work/#projects"><span aria-hidden="true">←</span>All work</a>
 <p class="meta">{meta}</p>
 <h1 id="case-title">{title}</h1>
 <p class="lead">{lead}</p>
@@ -136,7 +136,7 @@ PAGE = """<!DOCTYPE html>
 <script type="application/json" id="locked">{payload}</script>
 <section class="next">
 <p class="label">Next case study</p>
-<a class="next-title" href="/work/{next_slug}.html">{next_title} <span aria-hidden="true">→</span></a>
+<a class="next-title" href="/work/{next_slug}.html">{next_title}<span aria-hidden="true">→</span></a>
 <p class="next-lead">{next_lead}</p>
 <p class="next-all"><a href="/work/#projects">All work</a></p>
 </section>

@@ -34,7 +34,7 @@
   .project .meta { font-size: .9375rem; color: #625973; text-wrap: pretty; }
   .project h3 { transition: color .25s ease; }
   .project:is(:hover,:focus-within) h3 { color: var(--accent-hover); }
-  .project-link { margin-top: 4px; text-underline-offset: 4px; }
+  .project-link { margin-top: 4px; }
   .project-link span:last-child { display: inline-block; transition: transform .24s var(--quiet-ease); }
   .project:is(:hover,:focus-within) .project-link span:last-child { transform: translateX(4px); }
   .project .visual :is(.threshold,.range,.slot,.assignment,.time-marker,.writing) {
@@ -64,18 +64,26 @@
   .site-foot .wrap { display: flex; align-items: center; gap: 28px; }
   .site-foot h2 { font-size: 1.375rem; letter-spacing: -.01em; }
   .site-foot .contact { margin-top: 0; font-size: .9375rem; }
-  .site-foot .contact a { text-decoration-color: #9087af; text-underline-offset: 4px; }
-  .site-foot .contact a:hover { text-decoration-color: currentColor; }
-  /* Links in the text are purple. On hover or keyboard focus they turn dark purple and the
-     underline gets thicker (Stav, 23 Dec 2026). In the footer, on dark, they turn white. */
-  main a:not([class], .on-page a) { color: var(--accent); }
-  main a:not([class], .on-page a), .text-link, .project-link, .back-link, .next-title {
+  /* One look for every text link (Stav, 23 Dec 2026): purple, medium weight, a thin underline 4px
+     below. On hover or keyboard focus: dark purple and a thicker underline. In the footer, on dark,
+     the same in lavender and white. Buttons, the header menu and the phone section chips are not
+     text links. */
+  main a:not([class], .on-page a), .text-link, .project-link, .back-link, .next-title, .site-foot .contact a {
+    font-weight: 500; text-decoration: underline 1px; text-underline-offset: 4px;
     transition: color 200ms ease, text-decoration-thickness 200ms ease;
   }
+  main a:not([class], .on-page a), .text-link, .project-link, .back-link, .next-title { color: var(--accent); }
+  .next-title { font-weight: 600; text-underline-offset: 6px; }
+  /* Arrows and the lock stand beside the words, so the underline is only under the words. */
+  :is(.text-link,.project-link,.next-title) span[aria-hidden] { display: inline-block; margin-left: .3em; }
+  .back-link span[aria-hidden] { margin-right: .5em; }
+  .project-link .lock-icon { margin-right: 10px; }
   main a:not([class], .on-page a):is(:hover,:focus-visible), .text-link:is(:hover,:focus-visible),
   .back-link:is(:hover,:focus-visible), .project:is(:hover,:focus-within) .project-link,
-  .next-title:is(:hover,:focus-visible) { color: var(--link-hover); text-decoration: underline 2.5px; }
-  .site-foot .contact a:is(:hover,:focus-visible) { text-decoration-thickness: 2.5px; }
+  .next-title:is(:hover,:focus-visible) { color: var(--link-hover); }
+  main a:not([class], .on-page a):is(:hover,:focus-visible), .text-link:is(:hover,:focus-visible),
+  .back-link:is(:hover,:focus-visible), .project:is(:hover,:focus-within) .project-link,
+  .next-title:is(:hover,:focus-visible), .site-foot .contact a:is(:hover,:focus-visible) { text-decoration-thickness: 2.5px; }
   .return-top { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid #77738d; margin-left: auto; }
   .return-top:hover { color: #fff; border-color: var(--on-dark); }
   .return-top svg { transition: transform .25s var(--quiet-ease); }
