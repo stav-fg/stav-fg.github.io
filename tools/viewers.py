@@ -157,7 +157,9 @@ def ask_counter(path, retry=True, **params):
 
 def fetch_hits():
     end = dt.date.today()
-    span = {"start": (end - dt.timedelta(days=DAYS - 1)).isoformat(), "end": end.isoformat()}
+    # GoatCounter reads the end date as that day's midnight, so today needs tomorrow's date.
+    span = {"start": (end - dt.timedelta(days=DAYS - 1)).isoformat(),
+            "end": (end + dt.timedelta(days=1)).isoformat()}
     hits = []
     while True:
         seen = {"exclude_paths": ",".join(str(h["path_id"]) for h in hits)} if hits else {}

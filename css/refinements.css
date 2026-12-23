@@ -66,6 +66,16 @@
   .site-foot .contact { margin-top: 0; font-size: .9375rem; }
   .site-foot .contact a { text-decoration-color: #9087af; text-underline-offset: 4px; }
   .site-foot .contact a:hover { text-decoration-color: currentColor; }
+  /* Links in the text are purple. On hover or keyboard focus they turn dark purple and the
+     underline gets thicker (Stav, 23 Dec 2026). In the footer, on dark, they turn white. */
+  main a:not([class], .on-page a) { color: var(--accent); }
+  main a:not([class], .on-page a), .text-link, .project-link, .back-link, .next-title {
+    transition: color 200ms ease, text-decoration-thickness 200ms ease;
+  }
+  main a:not([class], .on-page a):is(:hover,:focus-visible), .text-link:is(:hover,:focus-visible),
+  .back-link:is(:hover,:focus-visible), .project:is(:hover,:focus-within) .project-link,
+  .next-title:is(:hover,:focus-visible) { color: var(--link-hover); text-decoration: underline 2.5px; }
+  .site-foot .contact a:is(:hover,:focus-visible) { text-decoration-thickness: 2.5px; }
   .return-top { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid #77738d; margin-left: auto; }
   .return-top:hover { color: #fff; border-color: var(--on-dark); }
   .return-top svg { transition: transform .25s var(--quiet-ease); }

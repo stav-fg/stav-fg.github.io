@@ -94,7 +94,7 @@ PAGE = """<!DOCTYPE html>
 <script defer src="/js/zoom.js?v={js}"></script>
 <script defer src="/js/on-page.js?v={js}"></script>
 <script defer src="/js/motion.js?v={js}"></script>
-<link href="/css/refinements.css?v=6" rel="stylesheet"/>
+<link href="/css/refinements.css?v=7" rel="stylesheet"/>
 <script defer src="/js/refinements.js?v=2"></script>
 </head>
 <body style="--tint: var({tint})">
