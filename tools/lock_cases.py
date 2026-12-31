@@ -38,10 +38,10 @@ import viewers  # noqa: E402
 PRIVATE = ROOT / "private"
 LOCKED = ROOT / "assets" / "locked"
 ROUNDS = 600_000
-CSS_VERSION = "72"
-JS_VERSION = "30"
+CSS_VERSION = "73"
+JS_VERSION = "31"
 REF_VERSION = "9"
-REF_JS_VERSION = "3"
+REF_JS_VERSION = "4"
 
 # Public parts of each page, in My work order. "next" goes round the listed pages in this order.
 # A page with listed=False is still built, but nothing links to it and its "next" is the first

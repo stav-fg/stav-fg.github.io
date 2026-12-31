@@ -135,7 +135,7 @@ body { background: var(--page); }
 .project::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 6px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 6' preserveAspectRatio='none' fill='none' stroke-width='1.2'%3E%3Cpath d='M0 3.800C400 3.800 800 .8 1200 1.200' stroke='%23d9d0ee' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 5.200C400 5.200 800 2.200 1200 2.600' stroke='%23fff' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
 .project:nth-child(even)::before { scale: -1 1; }
 .project .visual { transition: translate .45s var(--quiet-ease); }
-.project .visual img { left: calc(-50 / 560 * 100%); top: calc(-50 / 340 * 100%); width: calc(660 / 560 * 100%); transform: none; }
+.project .visual :is(.shape, .device) { left: calc(-50 / 560 * 100%); top: calc(-50 / 340 * 100%); width: calc(660 / 560 * 100%); transform: none; }
 .project .visual .shape { transition: opacity 1s ease, scale 1.2s cubic-bezier(.2, .7, .2, 1); }
 .project .visual .device { transition: opacity 1.1s ease, filter 1.3s ease; }
 /* before it is finished, a picture is a pencil line of its screen */
@@ -146,8 +146,68 @@ body { background: var(--page); }
 .wire .visual::before { opacity: 1; }
 .wire .visual .shape { opacity: 0; scale: .96; }
 .wire .visual .device { opacity: .2; filter: grayscale(1) brightness(1.5); }
+/* the device is a picture with an empty screen; what is on the screen is drawn over it, so it can move */
+.project .visual .device { position: absolute; aspect-ratio: 3 / 2; }
+.project .visual .device img { position: absolute; inset: 0; width: 100%; height: 100%; transform: none; }
+.project .visual svg.draw { left: calc(50 / 660 * 100%); top: calc(50 / 440 * 100%); width: calc(560 / 660 * 100%); transform: none; filter: drop-shadow(.8px 1.6px 1.1px rgb(30 20 60 / .24)); }
+@media (max-width: 40rem) { .project .visual svg.draw { filter: drop-shadow(.4px .8px .6px rgb(30 20 60 / .24)); } }
+.draw :is(rect, path, g) { transform-box: fill-box; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* once, when the picture turns from a sketch into the finished one. While it is still a sketch, everything waits */
+  .draw * { animation: 0s var(--quiet-ease) var(--d, 0s) backwards; }
+  .project.wire .draw * { animation-play-state: paused; }
+  .draw .pen { animation-name: d-pen; animation-duration: .5s; }
+  .draw .down { animation-name: d-down; animation-duration: .4s; }
+  .draw .pop { animation-name: d-pop; animation-duration: .5s; transform-origin: center; }
+  .draw .book { animation-name: d-wipe; animation-duration: .6s; }
+  .draw .late { animation: d-fade .6s ease 2.3s backwards; }
+  /* Real-Time Classification: the threshold moves back, the model takes over more, and it fills in the first field */
+  .draw .limit { animation: d-limit 1.3s cubic-bezier(.45, 0, .2, 1) .6s backwards; }
+  .draw .own { animation: d-own 1.3s cubic-bezier(.45, 0, .2, 1) .6s backwards; }
+  .draw .fill { animation: d-wipe .6s var(--quiet-ease) 1.8s backwards; }
+  /* Clinic: the new appointment slides into the open hour */
+  .draw .slot-in { animation: d-slot .9s cubic-bezier(.3, .1, .2, 1) 1.6s backwards; }
+  /* Aircraft: each person takes a place */
+  .draw .crew-in { animation-name: d-crew; animation-duration: .6s; }
+  /* Drill: the route is drawn, a unit walks it while the hour moves on, and the flag goes up */
+  .draw .way { animation: d-wipe .9s linear .5s backwards; }
+  .draw .unit { animation: d-walk 1.3s linear 1.1s backwards; }
+  .draw .now { animation: d-now 1.3s cubic-bezier(.4, 0, .3, 1) 1.1s backwards; }
+  .draw .flag-up { animation: d-flag .5s var(--quiet-ease) 2.5s backwards; }
+  @keyframes d-pen { from { stroke-dasharray: 0 1; stroke-opacity: 0; } 12% { stroke-opacity: 1; } to { stroke-dasharray: 1 1; } }
+  @keyframes d-down { from { transform: scaleY(0); } }
+  @keyframes d-pop { from { transform: scale(.4); opacity: 0; } }
+  @keyframes d-fade { from { opacity: 0; } }
+  @keyframes d-wipe { from { clip-path: inset(-3px 103% -3px -3px); } to { clip-path: inset(-3px); } }
+  @keyframes d-limit { from { transform: translateX(62px); } }
+  @keyframes d-own { from { clip-path: inset(0 0 0 60.4%); } to { clip-path: inset(0); } }
+  @keyframes d-slot { from { transform: translateX(66px); opacity: 0; } 35% { opacity: 1; } }
+  @keyframes d-crew { from { transform: translateY(-16px); opacity: 0; } }
+  @keyframes d-now { from { transform: translateX(-206px); } }
+  @keyframes d-flag { from { transform: translateY(15px); opacity: 0; } }
+  @keyframes d-walk {
+    0% { transform: translate(-108.3px, 24.7px); opacity: 0; } 9% { transform: translate(-102px, 19.4px); opacity: 1; } 20% { transform: translate(-88px, 9.4px); }
+    31% { transform: translate(-74px, 2.2px); } 43% { transform: translate(-58px, -3.4px); } 55% { transform: translate(-42px, -6.2px); } 67% { transform: translate(-27px, -6.3px); } 80% { transform: translate(-13px, -3.8px); } 91% { transform: translate(-4px, -1.3px); } 100% { transform: none; }
+  }
+  /* and a small answer to the cursor */
+  .draw :is(.reply, .send, .nudge, .grab, .shift, .crew, .time) { transition: transform .46s var(--quiet-ease); }
+  .draw .send { transform-origin: center; }
+  .draw .nudge { transform-origin: right; }
+  @media (hover: hover) {
+    .project:is(:hover, :focus-within) .reply { transform: translateX(4px); }
+    .project:is(:hover, :focus-within) .reply + .reply { transition-delay: 60ms; }
+    .project:is(:hover, :focus-within) .reply + .reply + .reply { transition-delay: 120ms; }
+    .project:is(:hover, :focus-within) .send { transform: scale(1.08); }
+    .project:is(:hover, :focus-within) .grab { transform: translateX(-20px); }
+    .project:is(:hover, :focus-within) .nudge { transform: scaleX(1.195); }
+    .project:is(:hover, :focus-within) .shift { transform: translateX(-22px); }
+    .project:is(:hover, :focus-within) .crew { transform: scale(1.18); }
+    .project:is(:hover, :focus-within) .time { transform: translateX(26px); }
+  }
+  .draw .crew { transform-origin: center; }
+}
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .project:is(:hover, :focus-within) .visual { translate: 0 -4px; } }
-.project:is(:hover, :focus-within) .visual img { transform: none; }
+.project:is(:hover, :focus-within) .visual :is(img, svg.draw) { transform: none; }
 /* the small window he looks out of, on the edge of a picture */
 .peek { position: absolute; overflow: hidden; z-index: 2; }
 .peek canvas { pointer-events: none; }
@@ -208,6 +268,7 @@ mark + mark { transition-delay: 1.1s; }
 .ai-work .lead { max-width: 692px; margin-top: 14px; font-size: 1.125rem; line-height: 1.6; color: var(--ink-soft); }
 .fold { margin-top: 44px; filter: drop-shadow(0 7px 10px rgb(60 36 110 / .14)); }
 .fold ol { list-style: none; padding: 0; margin: 0; }
+.fold-tabs { display: none; }
 .fold-row { display: grid; grid-template-columns: 3fr 2fr; margin-bottom: -1px; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 14px 100%); }
 li.fold-row:nth-child(odd) { clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%); }
 .fold-head { font-size: 1.125rem; font-weight: 600; line-height: 1.3; }
@@ -224,17 +285,28 @@ li:nth-child(even) > .fold-built { background: linear-gradient(rgb(233 223 249 /
 .fold li p { margin-top: 8px; font-size: 1rem; line-height: 1.6; color: var(--ink-soft); }
 @media (min-width: 901px) and (max-width: 1160px) { .fold-work { grid-template-columns: 140px minmax(0, 1fr); padding-right: 28px; } .fold-work img { width: calc(var(--sw) * .7); } .fold-built, .fold-head p { padding-inline: 28px; } }
 @media (max-width: 900px) {
-  .fold-row { clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 100%, 5px 100%); }
-  li.fold-row { grid-template-columns: minmax(0, 1fr); }
-  li.fold-row:nth-child(odd) { clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 100%, 0 100%); }
-  .fold-head { grid-template-columns: 1fr 1fr; font-size: 1rem; line-height: 1.55; }
-  .fold-head p { padding: 12px 20px 14px 24px; }
-  .fold-work { grid-template-columns: 104px minmax(0, 1fr); gap: 12px 18px; min-height: 0; padding: 20px 24px 22px; }
+  /* a phone shows one column of the table at a time, chosen with two tabs (js/refinements.js) */
+  /* two folder tabs: the open one is white and one with its sheet, the closed one is darker and stands a little lower, behind it */
+  .fold-tabs { display: grid; grid-template-columns: 1fr 1fr; align-items: end; margin-bottom: -1px; }
+  .fold-tabs button { position: relative; min-height: 64px; margin: 0 -2px 0 0; padding: 8px 20px; border: 0; border-radius: 0; background: linear-gradient(rgb(220 205 245 / .8), rgb(220 205 245 / .8)), var(--grain) #dccdf5; color: #553a8c; font: 600 1rem/1.4 var(--face-text); cursor: pointer; clip-path: polygon(5px 0, calc(100% - 5px) 1px, 100% 100%, 0 100%); }
+  .fold-tabs button + button { margin: 0 0 0 -2px; }
+  .fold-tabs button[aria-pressed="true"] { z-index: 1; min-height: 73px; padding-bottom: 14px; background: linear-gradient(rgb(255 255 255 / .85), rgb(255 255 255 / .85)), var(--grain) #fff; color: var(--ink); }
+  .fold-tabs button[aria-pressed="true"]::after { content: ""; position: absolute; left: calc(50% - 28px); bottom: 5px; width: 56px; height: 3px; background: var(--accent); }
+  .fold-tabs button:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; }
+  .fold-head, .fold[data-view="work"] .fold-built, .fold[data-view="built"] .fold-work { display: none; }
+  .fold ol { background: linear-gradient(rgb(255 255 255 / .85), rgb(255 255 255 / .85)), var(--grain) #fff; clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 4px 100%); }
+  .fold li.fold-row:nth-child(n) { display: block; margin: 0; clip-path: none; }
+  .fold li.fold-row + li { border-top: 1.5px solid #e9dff9; }
+  .fold .fold-row:nth-child(n) > :is(.fold-work, .fold-built) { background: none; }
+  .fold-work { grid-template-columns: 104px minmax(0, 1fr); gap: 12px 18px; min-height: 0; padding: 22px 24px 24px; }
   .fold-work > div { display: contents; }
   .fold-work p { grid-column: 1 / -1; margin-top: 0 !important; }
   .fold-work img { width: 104px; height: 87px; object-fit: contain; }
-  .fold-built { padding: 18px 24px 22px; }
+  .fold-built { padding: 24px 24px 26px; }
   .fold-built p { margin-top: 6px !important; }
+  @media (prefers-reduced-motion: no-preference) { .fold.turned ol { animation: fade-in 260ms ease; } }
+  /* no script, no tabs: both columns show, one under the other */
+  @media (scripting: none) { .fold-tabs { display: none; } .fold[data-view="work"] .fold-built { display: block; } }
 }
 @media (max-width: 48rem) { .strengths .strength { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 24px; } .strength:first-child { padding-top: 34px !important; } }
 @media (max-width: 40rem) {
@@ -263,7 +335,11 @@ body:has(.entry) #main { flex: 1 0 auto; display: flex; flex-direction: column; 
 .entry .gate { margin-top: 36px; max-width: 500px; }
 .entry .gate-intro { font-size: 1.0625rem; font-weight: 500; color: var(--ink); }
 .entry .lock { display: block; height: auto; }
-.unlocking .entry > .wrap, .unlocking .site-foot { visibility: hidden; }
+.unlocking .entry > *, .unlocking .site-foot { visibility: hidden; }
+/* a kept password: the top of the opened case stands here from the first frame (js/early.js) */
+.unlocking .entry:has(+ .waiting) { display: none; }
+.case-hero.waiting { flex: none; }
+@media (prefers-reduced-motion: no-preference) { .is-unlocked .case-hero ~ .case-body { animation: fade-in 320ms ease; } }
 /* the lock is always lilac; while a kept password is tried the page already wears its own colour */
 .unlocking .entry { background: linear-gradient(var(--c1), var(--c2) 55%, var(--c3)); }
 html:not(.unlocking) .entry { --far: #e6dcf7; --near: #cdbbee; }

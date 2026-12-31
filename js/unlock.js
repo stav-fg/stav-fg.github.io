@@ -9,8 +9,14 @@
   var root = document.documentElement;
   var form = document.querySelector('.gate');
   var holder = document.getElementById('locked');
+  // js/early.js shows the top of the opened case while a kept password is tried. If it does not open, take it back.
+  function showLock() {
+    var early = document.querySelector('.case-hero.waiting');
+    if (early) early.remove();
+    root.classList.remove('unlocking');
+  }
   if (!form || !holder || !window.crypto || !crypto.subtle || !window.TextEncoder || !window.TextDecoder) {
-    root.classList.remove('unlocking'); // set by js/early.js
+    showLock();
     return;
   }
 
@@ -100,11 +106,25 @@
     await Promise.all(unsized);
     if (leftPage) return;
     // The top of the opened case takes the place of the password screen.
-    var section = document.getElementById('open').content.querySelector('.case-hero').cloneNode(true);
-    section.querySelector('.case-stage').append(...visual.childNodes);
-    form.closest('.entry').replaceWith(section);
-    section.after(...body.childNodes);
-    root.classList.add('is-unlocked');
+    var section = document.querySelector('.case-hero.waiting');
+    function swap() {
+      if (!section) {
+        section = document.getElementById('open').content.querySelector('.case-hero').cloneNode(true);
+        form.closest('.entry').after(section);
+      }
+      section.classList.remove('waiting');
+      section.querySelector('.case-stage').replaceChildren(...visual.childNodes);
+      form.closest('.entry').remove();
+      section.after(...body.childNodes);
+      root.classList.add('is-unlocked');
+    }
+    // After a typed password the case fades in over the lock; nothing is swapped in plain sight.
+    if (how === 'password' && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var fade = document.startViewTransition(swap);
+      fade.ready.catch(function () { /* the case still opens, without the fade */ });
+      fade.finished.catch(function () { /* same */ });
+      await fade.updateCallbackDone;
+    } else swap();
     if (section.nextElementSibling) {
       var content = section.nextElementSibling;
       if (!content.hasAttribute('tabindex')) content.tabIndex = -1;
@@ -257,7 +277,7 @@
     field.disabled = button.disabled = false;
   }
   var saved = kept();
-  if (!saved) { root.classList.remove('unlocking'); ready(); return; }
+  if (!saved) { showLock(); ready(); return; }
   // Opened with the password from an earlier case: keep the lock hidden while it is tried.
   root.classList.add('unlocking');
   form.setAttribute('aria-busy', 'true');
@@ -265,5 +285,5 @@
   attempt(saved, 'saved').catch(function () {
     forget();
     ready();
-  }).finally(function () { root.classList.remove('unlocking'); });
+  }).finally(showLock);
 })();
