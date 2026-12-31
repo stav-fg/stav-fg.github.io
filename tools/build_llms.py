@@ -102,7 +102,7 @@ def block(node, depth=0):
         cap = node.find("figcaption")
         return block(node.find("blockquote")) + ([text(cap), ""] if cap else [])
     if name == "figure":
-        img, cap = node.find("img"), node.find("figcaption")
+        img, cap = node.find("img", alt=True) and next((i for i in node.find_all("img") if i.get("alt")), None), node.find("figcaption")
         alt = squash(img.get("alt", "")) if img else ""
         line = f"Image: {alt}" + (f" (caption: {text(cap)})" if cap else "")
         return [line, ""] if alt else []

@@ -8,9 +8,8 @@
 
   if (!('IntersectionObserver' in window)) return;
 
-  var BLOCKS = '.project, .process > li, .reco, .how-home .proof, .stop, .strength, .how-ai, ' +
-               '.who-row, .photos, .role, .cv-row, .band .prose, .band .shot, ' +
-               '.band .chart, .product, .next';
+  // Home, the pictures on My work, About and the CV have their own (js/paper.js, js/scroll.js).
+  var BLOCKS = '.reco figure, .strengths, .fold, .band .prose, .band .shot, .band .chart, .product, .next-title, .next-lead';
 
   var seen = new IntersectionObserver(function (entries) {
     var n = 0;
@@ -42,6 +41,9 @@
   var current = location.pathname;
   if (pages.includes(current) && Element.prototype.animate && window.AbortController) {
     var request, transition;
+    function styles(d) {
+      return Array.from(d.querySelectorAll('link[rel=stylesheet]'), function (l) { return l.getAttribute('href'); }).join();
+    }
     function cancel() {
       if (request) request.abort();
     }
@@ -76,6 +78,8 @@
         var main = doc.getElementById('main');
         var footer = doc.querySelector('.site-foot');
         if (!main || !footer || !doc.querySelector('.site-nav')) throw new Error('Missing page');
+        // A new version of the site was published since this page was opened: load it whole.
+        if (styles(doc) !== styles(document)) throw new Error('New version');
         await settled;
         if (signal.aborted) return;
         var previous = transition || document.activeViewTransition;
@@ -105,6 +109,7 @@
         history.pushState(null, '', link.href);
         current = location.pathname;
         window.scrollTo({ top: 0, behavior: 'instant' });
+        document.dispatchEvent(new CustomEvent('page:shown'));
         scan(false);
         // The old content fades above the new page but below the live header.
         // Native transition snapshots can intercept pointer events on fast clicks.

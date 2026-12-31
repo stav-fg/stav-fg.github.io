@@ -24,10 +24,15 @@
 <link href="/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin/>
-<link href="/css/site.css?v=69" rel="stylesheet"/>
-<script defer src="/js/motion.js?v=29"></script>
-<link href="/css/refinements.css?v=8" rel="stylesheet"/>
-<script defer src="/js/refinements.js?v=2"></script>
+<script src="/js/early.js?v=30"></script>
+<link href="/css/site.css?v=70" rel="stylesheet"/>
+<script defer src="/js/motion.js?v=30"></script>
+<link href="/css/refinements.css?v=9" rel="stylesheet"/>
+<link href="/css/paper.css?v=70" rel="stylesheet"/>
+<script defer src="/js/refinements.js?v=3"></script>
+<script defer src="/js/agent.js?v=30"></script>
+<script defer src="/js/paper.js?v=30"></script>
+<script defer src="/js/scroll.js?v=30"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,13 +47,20 @@
 </div>
 </header>
 <main id="main">
-<div class="page-title cv-head wrap">
+<section class="top top--cv">
+<span aria-hidden="true" class="hill hill--far"></span>
+<span aria-hidden="true" class="hill hill--near"></span>
+<div class="wrap">
+<div class="page-title cv-head">
 <h1>Stav Fisher Gross</h1>
 <span aria-hidden="true" class="rule"></span>
 <p class="title">Lead Product Designer</p>
 <ul class="cv-contact"><li>Tel Aviv, Israel</li><li><a href="mailto:stav.bsh@gmail.com">stav.bsh@gmail.com</a></li><li>+972 50-894-9460</li><li><a href="https://linkedin.com/in/stav-bsh">linkedin.com/in/stav-bsh</a></li><li><a href="https://stav-fg.github.io">stav-fg.github.io</a></li></ul>
 <p class="btns"><a class="btn" download="" href="/assets/stav-fisher-gross-cv.pdf">Download PDF <span aria-hidden="true">↓</span></a></p>
 </div>
+<img alt="Stav and the small agent, made of paper, sitting on a pile of books." class="top-pic" fetchpriority="high" height="922" src="/assets/paper/cv-stav.webp" width="596"/>
+</div>
+</section>
 
 <div class="cv-band">
 <section aria-labelledby="cv-summary" class="cv-section wrap">
@@ -109,7 +121,8 @@
 </section>
 </div>
 
-<div class="cv-more wrap">
+<div class="cv-more">
+<div class="wrap">
 <section aria-labelledby="cv-education" class="cv-row">
 <h2 id="cv-education">Education</h2>
 <p>B.Sc. Technology Management, Holon Institute of Technology, 2012 to 2017</p>
@@ -117,7 +130,7 @@
 <section aria-labelledby="cv-skills" class="cv-row">
 <h2 id="cv-skills">Skills and tools</h2>
 <div class="cv-skills">
-<ul class="skill-tags"><li>Interaction design</li><li>Design systems</li><li>Prototyping in code</li><li>Data visualization</li><li>User research</li><li>Usability testing</li><li>Information architecture</li><li>Accessibility</li><li>Figma</li><li>Claude Code</li><li>GitHub</li></ul>
+<ul class="skill-tags"><li>Claude Code</li><li>Figma</li><li>Prototyping in code</li><li>Data visualization</li><li>Interaction design</li><li>Design systems</li><li>User research</li><li>Usability testing</li><li>Information architecture</li><li>Accessibility</li><li>GitHub</li></ul>
 </div>
 </section>
 <section aria-labelledby="cv-languages" class="cv-row">
@@ -128,6 +141,7 @@
 <h2 id="cv-recognition">Recognition</h2>
 <p>Award of Excellence, Israeli Air Force, for contribution during the 2014 “Tzuk Eitan” operation.</p>
 </section>
+</div>
 </div>
 </main>
 

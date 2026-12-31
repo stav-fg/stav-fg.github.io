@@ -10,9 +10,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="/css/site.css?v=69"/>
+<link rel="stylesheet" href="/css/site.css?v=70"/>
 <style>
-  .missing { min-height: calc(100svh - 72px); display: grid; align-items: center; padding-block: 3rem 7rem; }
+  .missing { --hf: 200px; --hn: 150px; position: relative; z-index: 0; background: linear-gradient(#ddd4f8, #ece6fc 55%, #f8f5fe); min-height: calc(100svh - 72px); display: grid; align-items: center; padding-block: 3rem 7rem; }
   .missing .wrap { display: grid; grid-template-columns: 1fr 1.12fr; align-items: center; gap: 5%; }
   .missing h1 { font-size: clamp(2.125rem, 4.2vw, 3.875rem); }
   .missing .rule { margin-block: 24px; }
@@ -42,9 +42,10 @@
     .missing p:not(.btns) { font-size: 1.0625rem; text-wrap: balance; }
   }
 </style>
-<script defer src="/js/motion.js?v=29"></script>
-<link href="/css/refinements.css?v=8" rel="stylesheet"/>
-<script defer src="/js/refinements.js?v=2"></script>
+<script defer src="/js/motion.js?v=30"></script>
+<link href="/css/refinements.css?v=9" rel="stylesheet"/>
+<link href="/css/paper.css?v=70" rel="stylesheet"/>
+<script defer src="/js/refinements.js?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,6 +60,8 @@
 </div>
 </header>
 <main id="main" class="missing">
+<span aria-hidden="true" class="hill hill--far"></span>
+<span aria-hidden="true" class="hill hill--near"></span>
 <div class="wrap">
   <div>
     <h1><span class="vh">404. </span>Page not found</h1>
@@ -70,7 +73,7 @@
     </p>
   </div>
   <svg viewBox="0 0 600 440" width="600" height="440" aria-hidden="true" fill="none">
-    <path fill="#eee9f7" d="M25 164C41 72 107 26 202 44C289 61 342 18 444 34C552 51 588 119 587 222C586 307 540 372 457 385C377 397 351 425 264 406C174 386 101 424 48 361C2 307 11 241 25 164Z"/>
+    <path fill="#f8f5fe" d="M25 164C41 72 107 26 202 44C289 61 342 18 444 34C552 51 588 119 587 222C586 307 540 372 457 385C377 397 351 425 264 406C174 386 101 424 48 361C2 307 11 241 25 164Z"/>
     <g transform="translate(30 22) scale(.9)">
     <path stroke="#9682c2" stroke-width="2.6" stroke-dasharray="6 9" stroke-linecap="round" d="M51 319C71 278 156 304 146 335C137 365 95 331 155 314C229 294 237 317 279 261"/>
     <circle cx="50" cy="320" r="6" fill="#6b4ea8"/>

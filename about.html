@@ -23,10 +23,15 @@
 <link href="/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin/>
-<link href="/css/site.css?v=69" rel="stylesheet"/>
-<script defer src="/js/motion.js?v=29"></script>
-<link href="/css/refinements.css?v=8" rel="stylesheet"/>
-<script defer src="/js/refinements.js?v=2"></script>
+<script src="/js/early.js?v=30"></script>
+<link href="/css/site.css?v=70" rel="stylesheet"/>
+<script defer src="/js/motion.js?v=30"></script>
+<link href="/css/refinements.css?v=9" rel="stylesheet"/>
+<link href="/css/paper.css?v=70" rel="stylesheet"/>
+<script defer src="/js/refinements.js?v=3"></script>
+<script defer src="/js/agent.js?v=30"></script>
+<script defer src="/js/paper.js?v=30"></script>
+<script defer src="/js/scroll.js?v=30"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,36 +46,37 @@
 </div>
 </header>
 <main id="main">
-<div class="page-title wrap">
+<section aria-labelledby="who-title" class="top top--about">
+<span aria-hidden="true" class="hill hill--far"></span>
+<span aria-hidden="true" class="hill hill--near"></span>
+<div class="wrap">
+<div class="page-title">
 <h1>About me</h1>
 <span aria-hidden="true" class="rule"></span>
-</div>
-
-<section aria-labelledby="who-title" class="who wrap">
-<div class="who-row">
-<div class="who-text">
 <h2 id="who-title">Who I am</h2>
 <p>I live in Tel Aviv with my husband Ehud, our daughter Aria, our dog Pongo and our cat Tulita.</p>
-<p>I love traveling, a wide range of music (from Jazz to Metal), all kinds of animals and snowboarding (though I’m not really good at it). Also good food, coffee, wine and craft beer.</p>
+<p>I love traveling, a wide range of music (from Jazz to Metal), Fantasy and Science fiction shows, snowboarding (though I’m not really good at it), and all kinds of animals. Also good food, coffee, wine and craft beer.</p>
 </div>
-<figure class="family">
-<img alt="Stav, Aria and Ehud in a selfie, all three wearing animal-ear headbands, with balloons behind them." height="470" src="/assets/site/about-family.webp?v=4" width="616"/>
+<img alt="Stav, made of paper, sitting between Pongo the dog and Tulita the cat." class="top-pic" fetchpriority="high" height="804" src="/assets/paper/about-stav.webp" width="936"/>
+</div>
+</section>
+
+<section aria-label="Pictures" class="pictures">
+<div class="pictures-in">
+<figure>
+<div class="cut" style="--sx:18;--sy:46;--sw:644"><span><img alt="" class="sheet" height="826" loading="lazy" src="/assets/paper/sheet-family.webp" width="1086"/><img alt="Stav, Aria and Ehud, made of paper, smiling at the camera." class="photo" height="1102" loading="lazy" src="/assets/paper/photo-family.webp" width="1448"/></span></div>
 <figcaption>Ehud, Aria and me</figcaption>
 </figure>
-</div>
-
-
-<div class="photos">
 <figure>
-<img alt="Pongo the dog and Tulita the cat lying on a bed together." height="270" loading="lazy" src="/assets/site/about-pets.webp" width="387"/>
-<figcaption>Pongo and Tulita, on our bed</figcaption>
+<div class="cut" style="--sx:74;--sy:38;--sw:652"><span><img alt="" class="sheet" height="826" loading="lazy" src="/assets/paper/sheet-who.webp" width="1086"/><img alt="A blue police box made of paper, flying through a purple swirl of stars and a moon." class="photo" height="1102" loading="lazy" src="/assets/paper/photo-who.webp" width="1448"/></span></div>
+<figcaption>Watching Doctor Who</figcaption>
 </figure>
 <figure>
-<picture><source height="234" media="(max-width: 56rem)" srcset="/assets/site/about-map-mobile.webp" width="335"/><img alt="A world map marked with dots, inside a soft purple shape." class="map" height="270" loading="lazy" src="/assets/site/about-map.webp" width="446"/></picture>
+<div class="cut" style="--sx:18;--sy:46;--sw:634"><span><img alt="" class="sheet" height="826" loading="lazy" src="/assets/paper/sheet-map.webp" width="1086"/><img alt="A paper world map with the countries Stav has visited in purple." class="photo" height="1102" loading="lazy" src="/assets/paper/photo-map.webp" width="1448"/></span></div>
 <figcaption>Traveling</figcaption>
 </figure>
 <figure>
-<img alt="Stav snowboarding down a snowy slope." height="270" loading="lazy" src="/assets/site/about-snow.webp" width="388"/>
+<div class="cut" style="--sx:72;--sy:32;--sw:656"><span><img alt="" class="sheet" height="826" loading="lazy" src="/assets/paper/sheet-snow.webp" width="1086"/><img alt="Stav, made of paper, head down in the snow with the snowboard in the air." class="photo" height="1102" loading="lazy" src="/assets/paper/photo-snow.webp" width="1448"/></span></div>
 <figcaption>Snowboarding</figcaption>
 </figure>
 </div>

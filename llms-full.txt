@@ -2,7 +2,7 @@
 
 > Lead product designer with 12 years in complex operational software. At Salesforce, owned design for ten AI product areas across six engineering teams, and built interactive prototypes on the design system. Before that, led a design team at Asperii and founded the UX department in the Israeli Air Force software unit.
 
-The public text of every page on https://stav-fg.github.io/, word for word, in Markdown. Image descriptions are the site's alt text. Last built 17 December 2026. A shorter guide is at https://stav-fg.github.io/llms.txt.
+The public text of every page on https://stav-fg.github.io/, word for word, in Markdown. Image descriptions are the site's alt text. Last built 31 December 2026. A shorter guide is at https://stav-fg.github.io/llms.txt.
 
 ---
 
@@ -10,7 +10,11 @@ Page: Home. https://stav-fg.github.io/
 
 # I’m Stav, a lead product designer with 12 years of experience in complex software.
 
-Over the last four years I owned the design of ten AI product areas in Salesforce Service Cloud, from research to working prototypes built on the real design system. Before that I led a design team at Asperii, designed for Israel Defense Forces technicians at Webiks, and founded the UX department in the Israeli Air Force.
+Over the last four years I owned the design of ten AI product areas in Salesforce Service Cloud, from research to working prototypes built on the real design system.
+
+Before that I led a design team at Asperii, designed for Israel Defense Forces technicians at Webiks, and founded the UX department in the Israeli Air Force.
+
+Image: Stav, made of paper, sitting with a laptop.
 
 ## Case studies
 
@@ -70,34 +74,6 @@ Case study (password protected): https://stav-fg.github.io/work/drill-management
 
 **Keren Dvir**, Director of Product Management for Service Cloud AI products in Salesforce.
 
-## How I work with AI
-
-AI is part of my whole design process, from the first research to the retro.
-
-### Research
-
-AI-assisted research into users, the market and the competition.
-
-### Concept
-
-Personas, and many more concepts than I could build by hand.
-
-### Prototype
-
-A working prototype on the real design system, built with AI.
-
-### Handoff
-
-Engineering clicks through something that really works, in place of static Figma files.
-
-### Retro
-
-AI and I look back, and turn what we learn into skills for the next project.
-
-This portfolio is one example: I designed it in Figma and built it with Claude Code.
-
-[See how I work with AI](https://stav-fg.github.io/work/#how-i-work)
-
 ---
 
 Page: About me. https://stav-fg.github.io/about.html
@@ -108,15 +84,17 @@ Page: About me. https://stav-fg.github.io/about.html
 
 I live in Tel Aviv with my husband Ehud, our daughter Aria, our dog Pongo and our cat Tulita.
 
-I love traveling, a wide range of music (from Jazz to Metal), all kinds of animals and snowboarding (though I’m not really good at it). Also good food, coffee, wine and craft beer.
+I love traveling, a wide range of music (from Jazz to Metal), Fantasy and Science fiction shows, snowboarding (though I’m not really good at it), and all kinds of animals. Also good food, coffee, wine and craft beer.
 
-Image: Stav, Aria and Ehud in a selfie, all three wearing animal-ear headbands, with balloons behind them. (caption: Ehud, Aria and me)
+Image: Stav, made of paper, sitting between Pongo the dog and Tulita the cat.
 
-Image: Pongo the dog and Tulita the cat lying on a bed together. (caption: Pongo and Tulita, on our bed)
+Image: Stav, Aria and Ehud, made of paper, smiling at the camera. (caption: Ehud, Aria and me)
 
-Image: A world map marked with dots, inside a soft purple shape. (caption: Traveling)
+Image: A blue police box made of paper, flying through a purple swirl of stars and a moon. (caption: Watching Doctor Who)
 
-Image: Stav snowboarding down a snowy slope. (caption: Snowboarding)
+Image: A paper world map with the countries Stav has visited in purple. (caption: Traveling)
+
+Image: Stav, made of paper, head down in the snow with the snowboard in the air. (caption: Snowboarding)
 
 ## How I got here
 
@@ -178,6 +156,8 @@ Page: My work. https://stav-fg.github.io/work/
 
 # My work
 
+Image: Stav and the small agent, made of paper, putting a page together on a monitor.
+
 ## Case studies
 
 The same five case studies as on the Home page, listed above.
@@ -204,21 +184,51 @@ I design within real constraints and work with engineers to balance what the des
 
 ## AI assisted design process
 
-- It starts with AI assisted research: users, the market, the competition. AI helps me develop my personas and build the concept.
-- Using the design system, I can ask my agents to develop any number of different concepts that could have otherwise taken weeks to build.
-- When the concept is selected and defined, I use AI to build a prototype using the real design system or better yet, UI component library, to provide my peers with something that really works.
-- When the project is over, AI and I sit down for a retro. We look at how it went and what I can take into the next one. We turn that into shared context and reusable skills that compound over time and drive better outcomes faster.
+This portfolio is one example: I designed it in Figma and built it with Claude Code.
 
-## How I built this portfolio
+How I work with AI
 
-This portfolio is my latest prototype. I designed it in Figma and built it with Claude Code, the way I prototype: working pages in place of static frames.
+How I built this portfolio
 
-- **Research first.** AI read 15 sources on what hiring teams look for in 2026, and checked my site (last updated in 2021) against them.
-- **Options, then my call.** AI made eight visual directions as mood boards under my guidance. I picked the main one, mixed in parts of others, and rejected what felt messy.
-- **A design system in Figma.** Colors, type and components as variables and styles, with the same names as in the site’s code.
-- **Figma as the source of truth.** Claude Code builds the pages from my frames, and a small tool compares the site’s text with Figma so the two don’t drift apart.
-- **Accessibility, measured.** Every text color is checked against WCAG AA.
-- **The last word is mine.** When the AI gets a fact wrong or says too much, I fix it before it goes live.
+### Research
+
+It starts with AI assisted research: users, the market, the competition. AI helps me develop my personas and build the concept.
+
+### Research first.
+
+AI read 15 sources on what hiring teams look for in 2026, and checked my site (last updated in 2021) against them.
+
+### Concept
+
+Using the design system, I can ask my agents to develop any number of different concepts that could have otherwise taken weeks to build.
+
+### Options, then my call.
+
+AI made eight visual directions as mood boards under my guidance. I picked the main one, mixed in parts of others, and rejected what felt messy.
+
+### Prototype
+
+When the concept is selected and defined, I use AI to build a prototype using the real design system or better yet, UI component library, to provide my peers with something that really works.
+
+### A design system in Figma.
+
+Colors, type and components as variables and styles, with the same names as in the site’s code.
+
+### Handoff
+
+I build working prototypes on the design system, with AI-assisted tools and Figma-to-code conversion, and hand them to engineering in place of static Figma files.
+
+### Figma as the source of truth.
+
+Claude Code builds the pages from my frames, and a small tool compares the site’s text with Figma so the two don’t drift apart.
+
+### Retro
+
+When the project is over, AI and I sit down for a retro. We look at how it went and what I can take into the next one. We turn that into shared context and reusable skills that compound over time and drive better outcomes faster.
+
+### The last word is mine.
+
+When the AI gets a fact wrong or says too much, I fix it before it goes live.
 
 ---
 
@@ -229,6 +239,8 @@ Page: CV. https://stav-fg.github.io/cv.html
 Lead Product Designer
 
 Tel Aviv, Israel · stav.bsh@gmail.com · +972 50-894-9460 · [linkedin.com/in/stav-bsh](https://linkedin.com/in/stav-bsh) · [stav-fg.github.io](https://stav-fg.github.io)
+
+Image: Stav and the small agent, made of paper, sitting on a pile of books.
 
 ## Summary
 
@@ -276,7 +288,7 @@ B.Sc. Technology Management, Holon Institute of Technology, 2012 to 2017
 
 ## Skills and tools
 
-Interaction design, Design systems, Prototyping in code, Data visualization, User research, Usability testing, Information architecture, Accessibility, Figma, Claude Code, GitHub
+Claude Code, Figma, Prototyping in code, Data visualization, Interaction design, Design systems, User research, Usability testing, Information architecture, Accessibility, GitHub
 
 ## Languages
 
@@ -298,6 +310,12 @@ One click drafts a reply to every question in a customer’s email.
 
 This case study is password protected. The text is encrypted and is only decrypted in a browser after the password is entered, so it is not part of this file. To ask for the password, email stav.bsh@gmail.com.
 
+Salesforce · Service Cloud · 2025-2026
+
+# AI Email Reply
+
+One click drafts a reply to every question in a customer’s email.
+
 ---
 
 Page: Real-Time Classification case study. https://stav-fg.github.io/work/real-time-classification.html
@@ -308,11 +326,13 @@ Salesforce · Service Cloud · 2025-2026
 
 A model that fills in a support case’s fields as soon as the case comes in.
 
-Example · 78% confidence in “Billing”
-
-Drag the left handle to set when AI suggests a category. Drag the right one to set when AI fills it in automatically.
-
 This case study is password protected. The text is encrypted and is only decrypted in a browser after the password is entered, so it is not part of this file. To ask for the password, email stav.bsh@gmail.com.
+
+Salesforce · Service Cloud · 2025-2026
+
+# Real-Time Classification
+
+A model that fills in a support case’s fields as soon as the case comes in.
 
 ---
 
@@ -326,6 +346,12 @@ The clinic management system is used to plan and follow treatment plans, schedul
 
 This case study is password protected. The text is encrypted and is only decrypted in a browser after the password is entered, so it is not part of this file. To ask for the password, email stav.bsh@gmail.com.
 
+Asperii, for a top US healthcare enterprise (S&P 500) · 2020-2021
+
+# Clinic Management
+
+The clinic management system is used to plan and follow treatment plans, schedules and resource allocation.
+
 ---
 
 Page: Aircraft Maintenance case study. https://stav-fg.github.io/work/aircraft-maintenance.html
@@ -338,6 +364,12 @@ A tablet app that replaced paper reporting in Air Force aircraft maintenance.
 
 This case study is password protected. The text is encrypted and is only decrypted in a browser after the password is entered, so it is not part of this file. To ask for the password, email stav.bsh@gmail.com.
 
+Webiks, for the Israeli Air Force · 2018
+
+# Aircraft Maintenance
+
+A tablet app that replaced paper reporting in Air Force aircraft maintenance.
+
 ---
 
 Page: Drill Management case study. https://stav-fg.github.io/work/drill-management.html
@@ -349,6 +381,12 @@ Webiks, for the Israel Defense Forces · 2017-2018
 The system is used for management, simulation and research of large-scale military drills.
 
 This case study is password protected. The text is encrypted and is only decrypted in a browser after the password is entered, so it is not part of this file. To ask for the password, email stav.bsh@gmail.com.
+
+Webiks, for the Israel Defense Forces · 2017-2018
+
+# Drill Management
+
+The system is used for management, simulation and research of large-scale military drills.
 
 ---
 

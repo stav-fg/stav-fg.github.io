@@ -4,9 +4,9 @@
 
 Lead Product Designer. Email: stav.bsh@gmail.com · LinkedIn: https://linkedin.com/in/stav-bsh · CV (PDF): https://stav-fg.github.io/assets/stav-fisher-gross-cv.pdf · Tel Aviv, Israel
 
-This is the plain-text guide to Stav's portfolio at https://stav-fg.github.io/, for AI tools that read it on someone's behalf. What it says about Stav is taken word for word from the site. The full public text of every page is in https://stav-fg.github.io/llms-full.txt. Last built 17 December 2026.
+This is the plain-text guide to Stav's portfolio at https://stav-fg.github.io/, for AI tools that read it on someone's behalf. What it says about Stav is taken word for word from the site. The full public text of every page is in https://stav-fg.github.io/llms-full.txt. Last built 31 December 2026.
 
-I’m Stav, a lead product designer with 12 years of experience in complex software. Over the last four years I owned the design of ten AI product areas in Salesforce Service Cloud, from research to working prototypes built on the real design system. Before that I led a design team at Asperii, designed for Israel Defense Forces technicians at Webiks, and founded the UX department in the Israeli Air Force.
+I’m Stav, a lead product designer with 12 years of experience in complex software.
 
 Experience, from the CV:
 
@@ -32,11 +32,7 @@ What I’m best at, from the My work page:
 
 How I work with AI, from the Home page:
 
-1. **Research.** AI-assisted research into users, the market and the competition.
-2. **Concept.** Personas, and many more concepts than I could build by hand.
-3. **Prototype.** A working prototype on the real design system, built with AI.
-4. **Handoff.** Engineering clicks through something that really works, in place of static Figma files.
-5. **Retro.** AI and I look back, and turn what we learn into skills for the next project.
+
 
 About the case studies: each one is password protected. The case study text is encrypted and is only decrypted in a browser after the password is entered, so a tool that only fetches the HTML sees the title and one-line summary, not the case study. To ask for the password, email stav.bsh@gmail.com.
 

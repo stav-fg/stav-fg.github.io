@@ -5,6 +5,9 @@ Keep the original fragments in private/cases and their media in private/assets.
 Only encrypted payloads and media leave private/. The public work index is independent.
 Each page is encrypted once with its own random key (AES-256-GCM). That key is then wrapped once per
 password, with a PBKDF2-SHA256 key from the password and the page's random salt, as in js/unlock.js. Changing local files cannot revoke copies of previous publications.
+
+After a change to a case or to the page around it, run this file with --refresh. It rebuilds the five
+pages with the keys they already have, so every password keeps working and nobody types one.
 """
 
 import base64
@@ -35,30 +38,32 @@ import viewers  # noqa: E402
 PRIVATE = ROOT / "private"
 LOCKED = ROOT / "assets" / "locked"
 ROUNDS = 600_000
-CSS_VERSION = "69"
-JS_VERSION = "29"
+CSS_VERSION = "70"
+JS_VERSION = "30"
+REF_VERSION = "9"
+REF_JS_VERSION = "3"
 
 # Public parts of each page, in My work order. "next" goes round the listed pages in this order.
 # A page with listed=False is still built, but nothing links to it and its "next" is the first
 # listed page. Record Companions left the site on 9 November 2026; Drill Management joined it.
 CASES = [
-    dict(slug="service-reply-email", tint="--tint-email",
+    dict(slug="service-reply-email", look="email",
          title="AI Email Reply",
          meta="Salesforce · Service Cloud · 2025-2026",
          lead="One click drafts a reply to every question in a customer’s email."),
-    dict(slug="real-time-classification", tint="--tint-rtc", facts="--lavender",
+    dict(slug="real-time-classification", look="rtc",
          title="Real-Time Classification",
          meta="Salesforce · Service Cloud · 2025-2026",
          lead="A model that fills in a support case’s fields as soon as the case comes in."),
-    dict(slug="clinic-management", tint="--tint-clinic",
+    dict(slug="clinic-management", look="clinic",
          title="Clinic Management",
          meta="Asperii, for a top US healthcare enterprise (S&P 500) · 2020-2021",
          lead="The clinic management system is used to plan and follow treatment plans, schedules and resource allocation."),
-    dict(slug="aircraft-maintenance", tint="--tint-aircraft",
+    dict(slug="aircraft-maintenance", look="aircraft",
          title="Aircraft Maintenance",
          meta="Webiks, for the Israeli Air Force · 2018",
          lead="A tablet app that replaced paper reporting in Air Force aircraft maintenance."),
-    dict(slug="drill-management", tint="--tint-drill",
+    dict(slug="drill-management", look="drill",
          title="Drill Management",
          meta="Webiks, for the Israel Defense Forces · 2017-2018",
          lead="The system is used for management, simulation and research of large-scale military drills."),
@@ -89,15 +94,16 @@ PAGE = """<!DOCTYPE html>
 <link href="/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin/>
+<script src="/js/early.js?v={js}"></script>
 <link href="/css/site.css?v={css}" rel="stylesheet"/>
 <script defer src="/js/unlock.js?v={js}"></script>
 <script defer src="/js/zoom.js?v={js}"></script>
-<script defer src="/js/on-page.js?v={js}"></script>
 <script defer src="/js/motion.js?v={js}"></script>
-<link href="/css/refinements.css?v=8" rel="stylesheet"/>
-<script defer src="/js/refinements.js?v=2"></script>
+<link href="/css/refinements.css?v={ref}" rel="stylesheet"/>
+<link href="/css/paper.css?v={css}" rel="stylesheet"/>
+<script defer src="/js/refinements.js?v={ref_js}"></script>
 </head>
-<body style="--tint: var({tint})">
+<body class="case-{look}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head site-head--case">
 <div class="wrap">
@@ -110,29 +116,39 @@ PAGE = """<!DOCTYPE html>
 </div>
 </header>
 <main id="main">
-<section aria-labelledby="case-title" class="case-hero">
+<section aria-labelledby="case-title" class="entry">
+<span aria-hidden="true" class="hill hill--far"></span>
+<span aria-hidden="true" class="hill hill--near"></span>
+<div class="wrap">
+<div class="words">
+<a class="back-link" href="/work/#projects"><span aria-hidden="true">←</span>All work</a>
+<p class="meta">{meta}</p>
+<h1 id="case-title">{title}</h1>
+<p class="lead">{lead}</p>
+<form class="gate" data-slug="{slug}" autocomplete="off">
+<p class="gate-intro">This case study is password protected.</p>
+<div class="gate-row">
+<input id="pw" type="password" aria-label="Password" autocomplete="current-password" disabled placeholder="Password" required/>
+<button type="submit" disabled>View</button>
+</div>
+<p class="gate-msg" role="status" aria-live="polite"></p>
+<p class="gate-ask">Don’t have it? Email <a href="mailto:stav.bsh@gmail.com?subject=Portfolio%20password">stav.bsh@gmail.com</a>.</p>
+</form>
+</div>
+<img alt="" class="lock" height="966" src="/assets/paper/lock.webp" width="912"/>
+</div>
+</section>
+<template id="open"><section aria-labelledby="case-title" class="case-hero">
+<span aria-hidden="true" class="hill hill--far"></span>
+<span aria-hidden="true" class="hill hill--near"></span>
 <div class="case-intro">
 <a class="back-link" href="/work/#projects"><span aria-hidden="true">←</span>All work</a>
 <p class="meta">{meta}</p>
 <h1 id="case-title">{title}</h1>
 <p class="lead">{lead}</p>
 </div>
-<div class="case-stage">
-<div class="case-gate">
-<div class="lock"><img alt="" height="401" src="/assets/site/lock.svg" width="520"/></div>
-<form class="gate" data-slug="{slug}" autocomplete="off">
-<p class="gate-intro">This case study is password protected.</p>
-<label for="pw">To view it, please enter the password.</label>
-<div class="gate-row">
-<input id="pw" type="password" autocomplete="current-password" disabled placeholder="Password" required/>
-<button type="submit" disabled>View</button>
-</div>
-<p class="gate-msg" role="status" aria-live="polite"></p>
-<p class="gate-ask">Don’t have it? Email <a href="mailto:stav.bsh@gmail.com?subject=Portfolio%20password">stav.bsh@gmail.com</a> for the password.</p>
-</form>
-</div>
-</div>
-</section>
+<div class="case-stage"></div>
+</section></template>
 <script type="application/json" id="locked">{payload}</script>
 <section class="next">
 <p class="label">Next case study</p>
@@ -190,6 +206,9 @@ def seal(key, data):
 TYPES = {".png": "image/png", ".webp": "image/webp", ".mp4": "video/mp4"}
 
 
+REUSE = False  # --refresh: keep the encrypted files that did not change
+
+
 def lock_file(path, key, stage, image=None):
     """Encrypt one private asset into assets/locked; returns its public path and media type."""
     m = IMG_SRC.match(path)
@@ -203,7 +222,10 @@ def lock_file(path, key, stage, image=None):
     # Name by a keyed hash, so file names say nothing about what is inside.
     name = hashlib.sha256(key + data).hexdigest()[:20] + ".bin"
     target = stage / "locked" / name
-    target.write_bytes(seal(key, data))
+    if REUSE and (LOCKED / name).is_file():
+        shutil.copyfile(LOCKED / name, target)
+    else:
+        target.write_bytes(seal(key, data))
     if decrypt(key, target.read_bytes()) != data:
         raise BuildError("Encrypted asset verification failed.")
     return f"/assets/locked/{name}", TYPES.get(src.suffix.lower(), "image/jpeg")
@@ -230,12 +252,16 @@ def lock_images(soup, key, stage):
                 del video["poster"]
 
 
-def payload(salt, key, wraps, hero, body):
-    """What js/unlock.js reads: `hero` takes the form's place, `body` goes after the hero. Each slot
-    holds the page's key and a viewer number, sealed with one password. Slots are shuffled, so their
-    order says nothing."""
+def seal_slots(key, wraps):
+    """One slot per password: the page's key and a viewer number, sealed with that password. Slots are
+    shuffled, so their order says nothing."""
     slots = [b64(seal(wrap, json.dumps({"k": b64(key), "n": n}).encode("ascii"))) for n, wrap in wraps]
     secrets.SystemRandom().shuffle(slots)
+    return slots
+
+
+def payload(salt, key, slots, hero, body):
+    """What js/unlock.js reads: `hero` goes on top of the page, `body` after it."""
     blob = seal(key, json.dumps({"hero": hero, "body": body}).encode("utf-8"))
     return json.dumps({"salt": b64(salt), "rounds": ROUNDS, "slots": slots, "data": b64(blob)})
 
@@ -283,20 +309,17 @@ def zoomable(soup):
         img.insert_before(hint)
 
 
-def facts_beside(soup, rest, colour=None):
+def facts_beside(soup, rest):
     """Figma (FB case frames, 26 Nov 2026): the facts box sits on the right, level with The Product, and
     runs down beside The Challenge. So the Product band, the box and the Challenge band share a wrapper
     (css: .intro): a grid on wide screens, plain flow on narrow ones, where the box follows The Product.
-    The box takes the case's tint; `colour` names another colour variable (Real-Time Classification
-    keeps lavender, as in Figma)."""
+    The box is a sheet of paper in the case's colour (css/paper.css)."""
     bands = [t for t in rest if t.name == "section" and "band" in (t.get("class") or [])]
     if len(bands) < 2 or not bands[0].select_one(".overview dl.facts"):
         return rest
     product, challenge = bands[0], bands[1]
     facts = product.select_one(".overview dl.facts").extract()
     aside = soup.new_tag("div", attrs={"class": "intro-facts"})
-    if colour:
-        aside["style"] = f"--facts-bg: var({colour})"
     aside.append(facts)
     intro = soup.new_tag("div", attrs={"class": "intro"})
     product.insert_before(intro)
@@ -306,42 +329,22 @@ def facts_beside(soup, rest, colour=None):
     return [intro if t is product else t for t in rest if t is not challenge]
 
 
-SECTIONS = [("product", "Product"), ("challenge", "Challenge"), ("process", "Process"), ("solution", "Solution"), ("outcome", "Outcome")]
+SECTIONS = ["product", "challenge", "process", "solution", "outcome"]
 
 
-def on_this_page(soup, rest):
-    """Give the main bands an id, and put a short list of links to them first in the body. It shows on
-    phones only (css: .on-page): a case study is a long scroll there, and in-page links help.
-
-    The links stay pinned under the header while the case study scrolls (js/on-page.js marks the
-    section being read). The "On this page" label sits outside the pinned part, so it scrolls away
-    with the hero, and the links and bands share a wrapper, so the pin ends with the last band."""
-    found = []
-    # Bands sit at the top level, or two of them inside the .intro wrapper (facts_beside).
-    bands = [b for t in rest for b in ([t] if t.name == "section" else t.select(":scope > section"))]
-    for band in bands:
-        if "band" not in (band.get("class") or []):
-            continue
-        h2 = band.find("h2")
-        key = next((k for k, label in SECTIONS if h2 and label.lower() in h2.get_text().lower()), None)
-        if key and key not in found:
-            band["id"] = key
-            found.append(key)
-    if len(found) < 2:
-        return rest
-    nav = BeautifulSoup('<nav aria-label="On this page" class="on-page"><ul>' +
-                        "".join(f'<li><a href="#{k}">{label}</a></li>' for k, label in SECTIONS if k in found) +
-                        "</ul></nav>", "html.parser").nav
-    # Built inside `soup`, and the bands are moved, not copied, so lock_images still finds their images.
-    label = soup.new_tag("p", attrs={"aria-hidden": "true", "class": "label on-page-label"})
-    label.string = "On this page"
+def case_body(soup, rest):
+    """Give the main bands an id and put them all in one wrapper."""
+    for t in rest:
+        for band in [t] if t.name == "section" else t.select(":scope > section"):
+            h2 = band.find("h2")
+            name = next((s for s in SECTIONS if h2 and s in h2.get_text().lower()), None)
+            if name and "band" in (band.get("class") or []) and not soup.find(id=name):
+                band["id"] = name
     body = soup.new_tag("div", attrs={"class": "case-body"})
-    rest[0].insert_before(label)
     rest[0].insert_before(body)
-    body.append(nav)
     for band in rest:
         body.append(band.extract())
-    return [label, body]
+    return [body]
 
 
 def split_fragment(text):
@@ -357,31 +360,46 @@ def split_fragment(text):
     return soup, hero, rest
 
 
-def build(case, nxt, passwords, stage):
-    slug = case["slug"]
-    text = original("cases", f"{slug}.html").read_text(encoding="utf-8")
+def contents(case, key, stage):
+    """The private part of one page, with its media encrypted into the stage."""
+    text = original("cases", f"{case['slug']}.html").read_text(encoding="utf-8")
     text = INCLUDE.sub(include, text)
     soup, hero, rest = split_fragment(text)
     zoomable(soup)
-    rest = facts_beside(soup, rest, case.get("facts"))
-    rest = on_this_page(soup, rest)
-    salt, key = os.urandom(16), os.urandom(32)
-    with ThreadPoolExecutor() as pool:
-        wraps = list(pool.map(lambda p: (p[0], derive(p[1], salt)), passwords))
+    rest = facts_beside(soup, rest)
+    rest = case_body(soup, rest)
     lock_images(soup, key, stage)
+    return {"hero": str(hero), "body": "\n".join(str(t) for t in rest)}
 
-    content = {"hero": str(hero), "body": "\n".join(str(t) for t in rest)}
-    out = PAGE.format(slug=slug, tint=case["tint"], meta=html.escape(case["meta"], quote=False),
+
+def write_page(case, nxt, stage, salt, key, slots, content):
+    slug = case["slug"]
+    out = PAGE.format(slug=slug, look=case["look"], meta=html.escape(case["meta"], quote=False),
                       title=case["title"], lead=html.escape(case["lead"]),
-                      payload=payload(salt, key, wraps, **content),
-                      css=CSS_VERSION, js=JS_VERSION,
+                      payload=payload(salt, key, slots, **content),
+                      css=CSS_VERSION, js=JS_VERSION, ref=REF_VERSION, ref_js=REF_JS_VERSION,
                       next_slug=nxt["slug"], next_title=nxt["title"], next_lead=html.escape(nxt["lead"]))
     page = stage / "work" / f"{slug}.html"
-    page.write_text(out, encoding="utf-8")
+    page.write_text(out, encoding="utf-8", newline="\n")
+    packet = read_packet(page)
+    if (packet["salt"] != b64(salt) or packet["rounds"] != ROUNDS or packet["slots"] != slots or
+            json.loads(decrypt(key, base64.b64decode(packet["data"], validate=True))) != content):
+        raise BuildError("Encrypted case verification failed.")
+    return packet
+
+
+def read_packet(page):
     script = BeautifulSoup(page.read_bytes(), "html.parser", from_encoding="utf-8").find(id="locked")
     if not script or not script.string:
         raise BuildError("Missing encrypted case payload.")
-    packet = json.loads(script.string)
+    return json.loads(script.string)
+
+
+def build(case, nxt, passwords, stage):
+    salt, key = os.urandom(16), os.urandom(32)
+    with ThreadPoolExecutor() as pool:
+        wraps = list(pool.map(lambda p: (p[0], derive(p[1], salt)), passwords))
+    packet = write_page(case, nxt, stage, salt, key, seal_slots(key, wraps), contents(case, key, stage))
     # Every password must open the page through its own slot, and report its own number.
     blobs = [base64.b64decode(slot, validate=True) for slot in packet["slots"]]
     found = {}
@@ -391,9 +409,7 @@ def build(case, nxt, passwords, stage):
                 found[number] = json.loads(decrypt(wrap, blob))
             except InvalidTag:
                 continue
-    if (packet["salt"] != b64(salt) or packet["rounds"] != ROUNDS or len(blobs) != len(passwords) or
-            found != {number: {"k": b64(key), "n": number} for number, _ in passwords} or
-            json.loads(decrypt(key, base64.b64decode(packet["data"], validate=True))) != content):
+    if len(blobs) != len(passwords) or found != {n: {"k": b64(key), "n": n} for n, _ in passwords}:
         raise BuildError("Encrypted case verification failed.")
 
 
@@ -451,9 +467,7 @@ def validate(password):
 def is_current(password):
     """Does this password open the pages as they are now?"""
     try:
-        page = (ROOT / "work" / f"{CASES[0]['slug']}.html").read_bytes()
-        packet = json.loads(BeautifulSoup(page, "html.parser", from_encoding="utf-8").find(id="locked").string)
-        return unwrap(packet, password) is not None
+        return unwrap(read_packet(ROOT / "work" / f"{CASES[0]['slug']}.html"), password) is not None
     except (OSError, AttributeError, ValueError, KeyError, TypeError):
         return False
 
@@ -465,6 +479,28 @@ def rebuild(password):
     passwords = [(0, password), *viewers.active(people)]
     if len({p for _, p in passwords}) != len(passwords):
         raise BuildError("The main password is also on the viewer list. Choose another.")
+    # The list is saved before the pages, so no page ever has a password the list lost.
+    run(lambda case, nxt, stage: build(case, nxt, passwords, stage), before=lambda: viewers.save(people))
+
+
+def refresh():
+    """New pages, same keys and same passwords. A personal password from Stav's own list opens each page."""
+    global REUSE
+    REUSE = True
+    own = viewers.active(viewers.load())
+
+    def again(case, nxt, stage):
+        packet = read_packet(ROOT / "work" / f"{case['slug']}.html")
+        opened = next(filter(None, (unwrap(packet, p) for _, p in own)), None)
+        if not opened or "slots" not in packet:
+            raise BuildError("No password on the list opens this page. Use Change-password.cmd.")
+        write_page(case, nxt, stage, base64.b64decode(packet["salt"]), opened[0], packet["slots"],
+                   contents(case, opened[0], stage))
+
+    run(again)
+
+
+def run(one, before=None):
     for folder in (PRIVATE, PRIVATE / "cases", PRIVATE / "assets"):
         if not folder.is_dir() or folder.resolve() != folder:
             raise BuildError("Restore the original private/cases and private/assets folders first.")
@@ -478,8 +514,9 @@ def rebuild(password):
         listed = [c for c in CASES if c.get("listed", True)]
         for case in CASES:
             nxt = listed[(listed.index(case) + 1) % len(listed)] if case in listed else listed[0]
-            build(case, nxt, passwords, stage)
-        viewers.save(people)  # before the pages, so no page ever has a password the list lost
+            one(case, nxt, stage)
+        if before:
+            before()
         publish(stage)
     except RecoveryRequired:
         raise
@@ -515,6 +552,13 @@ def prompt_password():
 
 
 def main():
+    if sys.argv[1:] == ["--refresh"]:
+        try:
+            refresh()
+        except (BuildError, viewers.ListError) as error:
+            sys.exit(str(error))
+        print("All five cases rebuilt with the same passwords.")
+        return
     try:
         password = prompt_password()
         same = is_current(password)

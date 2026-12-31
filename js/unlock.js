@@ -9,7 +9,10 @@
   var root = document.documentElement;
   var form = document.querySelector('.gate');
   var holder = document.getElementById('locked');
-  if (!form || !holder || !window.crypto || !crypto.subtle || !window.TextEncoder || !window.TextDecoder) return;
+  if (!form || !holder || !window.crypto || !crypto.subtle || !window.TextEncoder || !window.TextDecoder) {
+    root.classList.remove('unlocking'); // set by js/early.js
+    return;
+  }
 
   var button = form.querySelector('button');
   var payload = JSON.parse(holder.textContent);
@@ -96,11 +99,10 @@
     });
     await Promise.all(unsized);
     if (leftPage) return;
-    var section = form.closest('.case-hero');
-    var band = form.closest('.case-gate');
-    var column = band.parentElement;
-    band.remove();
-    column.append(...visual.childNodes);
+    // The top of the opened case takes the place of the password screen.
+    var section = document.getElementById('open').content.querySelector('.case-hero').cloneNode(true);
+    section.querySelector('.case-stage').append(...visual.childNodes);
+    form.closest('.entry').replaceWith(section);
     section.after(...body.childNodes);
     root.classList.add('is-unlocked');
     if (section.nextElementSibling) {
@@ -255,7 +257,7 @@
     field.disabled = button.disabled = false;
   }
   var saved = kept();
-  if (!saved) { ready(); return; }
+  if (!saved) { root.classList.remove('unlocking'); ready(); return; }
   // Opened with the password from an earlier case: keep the lock hidden while it is tried.
   root.classList.add('unlocking');
   form.setAttribute('aria-busy', 'true');
