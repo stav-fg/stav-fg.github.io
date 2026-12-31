@@ -294,18 +294,18 @@ body:has(.case-gate, .entry) .site-head--case { border-bottom: 0; }
 .case-hero .case-intro { position: relative; z-index: 2; padding-block: 48px 0; }
 .case-hero .case-stage { position: relative; z-index: 1; display: flow-root; width: auto; padding: 0; }
 /* the exact picture sizes in Figma: the canvas is a little wider than the page, with air around the device */
-.dev { position: relative; width: min(calc(var(--dw) * 1px), calc(var(--dw) / 1440 * 100vw)); aspect-ratio: var(--da); margin: calc(var(--dt) * 1px) 0 calc(var(--db) * 1px) 50%; transform: translateX(-50%); }
+.dev { --w: min(calc(var(--dw) * 1px), calc(var(--dw) / 1440 * 100vw)); position: relative; width: var(--w); aspect-ratio: var(--da); margin: calc(var(--dt) * 1px) 0 calc(var(--db) * 1px) calc(50% - var(--w) / 2); }
 .dev img { display: block; width: 100%; height: auto; max-width: none; }
-.dev--email { --dw: 1448; --da: 2172 / 1318; --dt: 44; --db: -16; }
-.dev--rtc { --dw: 1320; --da: 1980 / 1202; --dt: 51; --db: 45; }
-.dev--clinic { --dw: 1448; --da: 2172 / 1318; --dt: 43; --db: -8; }
-.dev--aircraft { --dw: 1435; --da: 2152 / 1306; --dt: 29; --db: -8; }
-.dev--drill { --dw: 1327; --da: 1990 / 1210; --dt: 50; --db: 41; }
+.dev--email { --dw: 1448; --da: 2896 / 1758; --dt: 44; --db: -16; }
+.dev--rtc { --dw: 1320; --da: 2640 / 1602; --dt: 51; --db: 45; }
+.dev--clinic { --dw: 1448; --da: 2896 / 1758; --dt: 43; --db: -8; }
+.dev--aircraft { --dw: 1435; --da: 2870 / 1742; --dt: 29; --db: -8; }
+.dev--drill { --dw: 1327; --da: 2654 / 1612; --dt: 50; --db: 41; }
 .case-body:focus { outline: none; }
 @media (max-width: 900px) {
   .case-hero { --hf: 139px; --hn: 113px; }
   .case-hero .case-intro { padding-block: 36px 0; }
-  .dev { width: calc(var(--dm) / 390 * 100vw); --dt: 58; --db: 52; }
+  .dev { --w: calc(var(--dm) / 390 * 100vw); --dt: 58; --db: 52; }
   .dev--email { --dm: 419; } .dev--clinic { --dm: 419; } .dev--rtc { --dm: 429; } .dev--drill { --dm: 429; } .dev--aircraft { --dm: 452; }
 }
 @media (prefers-reduced-motion: no-preference) { .dev > img.media-ready { animation: dev-in 700ms cubic-bezier(.2, .7, .2, 1) both; } @keyframes dev-in { from { opacity: 0; transform: translateY(18px); } } }
