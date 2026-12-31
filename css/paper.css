@@ -108,7 +108,7 @@ body { background: var(--page); }
   .top--about .top-pic { position: absolute; right: 2%; top: 99px; width: 39%; max-width: 468px; }
   .top--cv .top-pic { position: absolute; right: 4.75%; top: 61px; width: 24.84%; min-width: 240px; max-width: 298px; }
   .top--cv .cv-head { max-width: 70%; padding-bottom: 150px; }
-  .team { position: absolute; left: 50%; top: 178px; width: 650px; height: 344px; margin-left: -385px; }
+  .team { position: absolute; left: 50%; top: 178px; width: 650px; height: 344px; margin-left: -365px; }
 }
 .team > img { position: absolute; height: auto; max-width: none; }
 .team .monitor { width: 83.077%; left: 0; top: 0; }
@@ -124,8 +124,8 @@ body { background: var(--page); }
   .top--about .top-pic { width: min(76.7vw, 420px); margin: 44px auto 44px; }
   .top--cv .top-pic { width: min(53vw, 300px); margin: 24px auto 44px; }
   .team { position: relative; width: min(88.2vw, 520px); aspect-ratio: 344 / 210; margin: 28px auto 54px; }
-  .team .monitor { width: 83.1%; top: 10.5%; left: -1.5%; }
-  .team .people { width: 59.9%; left: 40.1%; top: 0; }
+  .team .monitor { width: 83.1%; top: 10.5%; left: -7.3%; }
+  .team .people { width: 59.9%; left: 34.3%; top: 0; }
 }
 
 /* --- case studies on Home and My work --- */
@@ -153,8 +153,9 @@ body { background: var(--page); }
 .peek canvas { pointer-events: none; }
 .peek > div { position: absolute; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
 .hands { position: absolute; width: 0; height: 0; z-index: 3; pointer-events: none; }
-.hands svg { position: absolute; max-width: none; width: .17em; height: .227em; top: -.075em; left: .3em; transform-origin: 50% 33%; transform: scaleY(var(--h, 0)); opacity: min(1, calc(var(--h, 0) * 4)); filter: drop-shadow(0 1px 1.5px rgb(50 36 80 / .35)); }
-.hands svg:first-child { left: -.47em; }
+/* .project .visual: css/refinements.css sizes every svg in a picture, and his hands must stay small */
+.project .visual .hands svg { position: absolute; max-width: none; width: .115em; height: .153em; top: -.03em; left: .325em; transform-origin: 50% 0; transform: scaleY(var(--h, 0)) !important; transition: none; opacity: min(1, calc(var(--h, 0) * 4)); filter: drop-shadow(0 1px 1px rgb(50 36 80 / .3)); }
+.project .visual .hands svg:first-child { left: -.44em; }
 @media (max-width: 40rem) {
   .projects { padding-bottom: 108px; }
   .project .visual { width: min(68vw, 264px); margin: 8px auto; }

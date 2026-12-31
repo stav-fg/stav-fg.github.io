@@ -38,7 +38,7 @@ import viewers  # noqa: E402
 PRIVATE = ROOT / "private"
 LOCKED = ROOT / "assets" / "locked"
 ROUNDS = 600_000
-CSS_VERSION = "70"
+CSS_VERSION = "71"
 JS_VERSION = "30"
 REF_VERSION = "9"
 REF_JS_VERSION = "3"
